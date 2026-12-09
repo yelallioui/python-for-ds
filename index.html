@@ -97,7 +97,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
     repeating-radial-gradient(circle at 82% 18%, transparent 0 58px, var(--hero-ring) 59px 60px),
     var(--hero-bg); }
 .hero .band { padding-block: 72px 40px; position: relative; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); gap: 40px 64px; align-items: end; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; }
 .signature { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 26px; padding: 6px 16px 6px 6px; border: 1px solid var(--hero-line); border-radius: 999px; background: color-mix(in srgb, var(--hero-bg) 70%, transparent); text-decoration: none; }
 .signature img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; display: block; }
 .signature span { font-size: 0.92rem; color: var(--hero-fg); }
@@ -192,7 +192,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .detail ul.liste-sessions b { font-family: var(--font-display); font-weight: 800; }
 
 /* barre d'action : le prochain geste, toujours visible sous la frise */
-.barre-action { position: sticky; bottom: max(14px, env(safe-area-inset-bottom, 0px)); z-index: 30; margin: 18px 0 0; padding: 12px 14px 12px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px;
+.barre-action { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom, 0px)); z-index: 30; width: min(1128px, calc(100% - 32px)); margin: 0 auto; padding: 12px 14px 12px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px;
   border: 1px solid var(--hero-accent); border-radius: 16px; background: color-mix(in srgb, var(--hero-bg-2) 93%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.75), 0 0 0 4px var(--hero-glow); transition: opacity .25s ease, transform .25s ease; }
 .barre-action.cache { opacity: 0; transform: translateY(14px); pointer-events: none; }
@@ -214,7 +214,29 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .gestes .nb code { color: var(--hero-fg); }
 .gestes .btns { grid-column: 2; display: grid; gap: 8px; }
 .gestes .btns.deux { grid-template-columns: 1fr 1fr; }
-.annexes { display: grid; gap: 8px; margin-top: 4px; }
+.annexes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.annexes .btn { padding-inline: 12px; font-size: 0.88rem; }
+
+/* la mosaïque : un carré par passager, qui se regroupe selon le critère choisi */
+.mosaique { background: color-mix(in srgb, var(--hero-bg) 78%, black); border: 1px solid var(--hero-line); border-radius: 18px; min-width: 0; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8), 0 0 0 6px var(--hero-glow); }
+.mosaique header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 18px; border-bottom: 1px solid var(--hero-line); font-family: var(--font-mono); font-size: 0.76rem; color: var(--hero-mute); }
+.mosaique header i { display: inline-flex; gap: 6px; }
+.mosaique header i span { width: 9px; height: 9px; border-radius: 50%; background: var(--hero-line); }
+.m-corps { padding: 18px 20px 8px; }
+.m-titre { margin: 0 0 12px; font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.01em; color: var(--hero-fg); }
+.m-titre span { color: var(--hero-mute); font-weight: 500; font-family: var(--font-body); font-size: 0.88rem; letter-spacing: 0; }
+.m-choix { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.m-choix button { border: 1px solid var(--hero-line); background: none; color: var(--hero-mute); border-radius: 999px; padding: 6px 14px; font-size: 0.84rem; font-weight: 500; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.m-choix button:hover { background: var(--hero-soft); color: var(--hero-fg); }
+.m-choix button[aria-pressed="true"] { background: var(--hero-accent); border-color: var(--hero-accent); color: var(--hero-accent-ink); font-weight: 600; }
+.grille { display: grid; grid-template-columns: repeat(33, minmax(0, 1fr)); gap: 2px; }
+.grille i { display: block; aspect-ratio: 1; border-radius: 2px; background: var(--c, var(--hero-accent)); opacity: var(--o, 1); transition: transform .8s cubic-bezier(.2, .8, .2, 1), background .5s ease, opacity .5s ease; animation: apparait .55s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes apparait { from { opacity: 0; transform: scale(0.2); } }
+.m-legende { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; min-height: 5.6rem; align-content: start; }
+.m-legende li { display: flex; align-items: baseline; gap: 10px; font-size: 0.88rem; color: var(--hero-mute); }
+.m-legende li i { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--c); transform: translateY(1px); }
+.m-legende b { color: var(--hero-fg); font-weight: 600; }
+.mosaique footer { padding: 11px 20px 14px; border-top: 1px solid var(--hero-line); font-size: 0.84rem; color: var(--hero-mute); }
 
 /* contact */
 .contact { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; padding: 36px; border: 1px solid var(--hero-line); border-radius: 20px; background: linear-gradient(135deg, var(--hero-soft), color-mix(in srgb, var(--hero-bg) 70%, transparent)); }
@@ -243,7 +265,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .feuille-pied .btn { min-height: 40px; padding: 8px 18px; font-size: 0.88rem; }
 .feuille.sel .vignette { outline: 3px solid var(--accent); outline-offset: 5px; }
 .memo-aide { margin: 28px 0 0; padding: 14px 18px; border-radius: 12px; background: var(--accent-soft); font-size: 0.93rem; max-width: 84ch; }
-.mini-feuille { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin-top: 4px; padding: 10px; border: 1px solid var(--hero-line); border-radius: 12px; background: color-mix(in srgb, var(--hero-bg) 60%, transparent); cursor: pointer; }
+.mini-feuille { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin-top: 26px; padding: 10px; border: 1px solid var(--hero-line); border-radius: 12px; background: color-mix(in srgb, var(--hero-bg) 60%, transparent); cursor: pointer; }
 .mini-feuille:hover { background: var(--hero-soft); }
 .mini-feuille img { flex: none; width: 104px; aspect-ratio: 841 / 595; object-fit: cover; object-position: top left; border-radius: 3px; background: #FFFFFF; border-top: 3px solid var(--teinte); }
 .mini-feuille b { display: block; font-size: 0.92rem; }
@@ -355,6 +377,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
 @media (max-width: 900px) { .defile { display: block; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .grille i { animation: none; transition: none; }
   .btn.pulse { animation: none; }
   .barre-action { transition: none; }
   .sonar.go { animation: none; }
@@ -415,14 +438,21 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
           <li><b>891</b>passagers</li>
         </ul>
       </div>
-      <div class="fichier" aria-label="Aperçu du fichier titanic.csv">
-        <header><i aria-hidden="true"><span></span><span></span><span></span></i><span>titanic.csv · 891 passagers · 12 colonnes</span></header>
-<pre><span class="k">PassengerId,Survived,Pclass,Name,Sex,Age,…</span>
-1,0,3,"Braund, Mr. Owen Harris",male,22,…
-2,1,1,"Cumings, Mrs. John Bradley (…)",female,38,…
-3,1,3,"Heikkinen, Miss. Laina",female,26,…
-<span class="m">…</span></pre>
-        <footer>Qui a survécu au naufrage, et pourquoi ?</footer>
+      <div class="mosaique" aria-label="Les 891 passagers du Titanic : un carré par passager">
+        <header><i aria-hidden="true"><span></span><span></span><span></span></i><span>titanic.csv · 891 passagers</span></header>
+        <div class="m-corps">
+          <p class="m-titre">Un carré, un passager <span>· touchez un critère</span></p>
+          <div class="m-choix" role="group" aria-label="Colorer les passagers selon">
+            <button type="button" data-m="survie" aria-pressed="true">Survie</button>
+            <button type="button" data-m="sexe" aria-pressed="false">Sexe</button>
+            <button type="button" data-m="classe" aria-pressed="false">Classe</button>
+            <button type="button" data-m="port" aria-pressed="false">Port</button>
+            <button type="button" data-m="age" aria-pressed="false">Âge</button>
+          </div>
+          <div class="grille" id="grille" aria-hidden="true"></div>
+          <ul class="m-legende" id="m-legende" aria-live="polite"></ul>
+        </div>
+        <footer>Qui a survécu au naufrage, et pourquoi ? C'est la question de tout le module.</footer>
       </div>
     </div>
   </div>
@@ -452,7 +482,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     </div>
     <p class="indice defile">Faites glisser la frise vers la droite pour voir toutes les étapes, ou touchez le nom d'une séance.</p>
     <p class="indice">Votre progression est gardée dans ce navigateur seulement. Le lien d'une séance se partage : <span class="mono">#s3</span>.</p>
-    <div class="barre-action" id="barre-action" aria-live="polite"></div>
+    <div class="barre-action cache" id="barre-action" aria-live="polite"></div>
 
     <div class="detail" id="detail" aria-live="polite"></div>
   </div>
@@ -728,13 +758,21 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
       barre.querySelectorAll("[data-bs]").forEach(function (b) { b.addEventListener("click", function () { choisirSeance(Number(b.dataset.bs)); }); });
     }
   }
-  function surveiller() {                                   // la barre se replie quand le bouton « Créer mon dépôt » est déjà à l'écran
+  var frisePresente = false, boutonPresent = false, observeur = null;
+  function majBarreVisible() { barre.classList.toggle("cache", !(frisePresente && !boutonPresent)); }
+  function surveiller() {                                   // la barre flotte tant que la frise est à l'écran et que « Créer mon dépôt » n'y est pas
     if (!("IntersectionObserver" in window)) return;
     if (observeur) observeur.disconnect();
     var cible = detail.querySelector("[data-demarrer]");
-    if (!cible) { barre.classList.remove("cache"); return; }
-    observeur = new IntersectionObserver(function (es) { barre.classList.toggle("cache", es[0].isIntersecting); }, { threshold: 0.9 });
-    observeur.observe(cible);
+    boutonPresent = false;
+    if (cible) {
+      observeur = new IntersectionObserver(function (es) { boutonPresent = es[0].isIntersecting; majBarreVisible(); }, { threshold: 0.9 });
+      observeur.observe(cible);
+    }
+    majBarreVisible();
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { frisePresente = es[0].intersectionRatio >= 0.3; majBarreVisible(); }, { threshold: [0, 0.3, 0.6, 1] }).observe(document.getElementById("matrix"));
   }
   function demarrer() {                                     // amène le bouton « Créer mon dépôt » à l'écran et le désigne
     var cible = detail.querySelector("[data-demarrer]");
@@ -751,13 +789,13 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     var outils = s.outils.split(" · ").map(function (o) { return "<li>" + o + "</li>"; }).join("");
     return '<div><p class="etiquette">Séance ' + s.n + "</p><h3>" + s.titre + '</h3><p class="resume">' + s.resume + "</p>" +
       '<ul class="puces">' + etapes + outils + "</ul>" +
-      '<dl class="faits"><div><dt>Partie 1</dt><dd>' + s.p1 + "</dd></div><div><dt>Mini‑projet</dt><dd>" + s.mp + "</dd></div><div><dt>Vous produisez</dt><dd class=\"mono\">" + s.produit + "</dd></div></dl></div>" +
+      '<dl class="faits"><div><dt>Partie 1</dt><dd>' + s.p1 + "</dd></div><div><dt>Mini‑projet</dt><dd>" + s.mp + "</dd></div><div><dt>Vous produisez</dt><dd class=\"mono\">" + s.produit + "</dd></div></dl>" + miniFeuille(s.n) + "</div>" +
       '<div class="actions"><p class="demarrage-titre">Démarrer en trois gestes</p><ol class="gestes">' +
       '<li><div><b>Créer mon dépôt</b><span class="nb">Votre copie du TP. Nom : <code>nom-prenom-s0' + s.n + '</code> · Public</span></div><div class="btns"><a class="btn btn-primary" data-demarrer href="https://github.com/' + ORG + "/" + DEPOT + s.n + '/generate">Créer mon dépôt</a></div></li>' +
       '<li><div><b>Ouvrir le notebook</b><span class="nb">Dans Colab, puis Fichier ▸ Enregistrer une copie.</span></div><div class="btns deux"><a class="btn btn-ghost" href="' + p1(s.n) + '">Partie 1 · Colab</a><a class="btn btn-ghost" href="' + mpl(s.n) + '">Mini‑projet · Colab</a></div></li>' +
       '<li><div><b>Me rendre le travail</b><span class="nb">Envoyez‑moi l\'adresse de votre dépôt, par le moyen indiqué en cours.</span></div></li></ol>' +
       '<div class="annexes"><a class="btn btn-ghost" href="' + url(s.n) + '">Voir le dépôt GitHub ↗</a>' +
-      '<button type="button" class="btn btn-ghost btn-fait" id="btn-fait" aria-pressed="' + (!!fait[s.n]) + '">' + (fait[s.n] ? "Séance terminée ✓" : "Marquer comme terminée") + "</button></div>" + miniFeuille(s.n) + "</div>";
+      '<button type="button" class="btn btn-ghost btn-fait" id="btn-fait" aria-pressed="' + (!!fait[s.n]) + '">' + (fait[s.n] ? "Séance terminée ✓" : "Marquer comme terminée") + "</button></div></div>";
   }
   function miniFeuille(n) {
     return '<button type="button" class="mini-feuille" data-memo="' + n + '" style="--teinte:' + TEINTES[n - 1] + '"><img src="' + IMGM[n + "-1"] + '" alt=""><span><b>Aide‑mémoire de la séance ' + n + "</b><i>PDF · 2 pages · recto‑verso</i></span></button>";
@@ -894,6 +932,63 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
       navigator.clipboard.writeText(adresse).then(function () { toast("Adresse copiée : " + adresse); }, selectionner);
     } else { selectionner(); }
   });
+
+  /* ---- la mosaïque des 891 passagers (données : s4_titanic_enrichi.csv) ---- */
+  var PASSAGERS = {"s": "011100001111000101010111010010011000100100011001000011011010010001101000001000110110110010000000011000000011010000000000000101011000010010000110001000010000100001000110000010000000000110110010111100100000100111010001101010001010001001000100010000011000000111110100000111011011000100010010111100000011110101110111000110110011010111100010011011000111100000001011000000111110000110001101000101110110000110000001000010101100000000110111100101001001111111000101011010000000010011000001000110100100000010000000101101101100101010010010001001010101100100110110011010110000000001111100110111000101000100001001100010011100100100100110000100101001000001011101010101000000100010000110010001010100000001111000010011000011111010001100100010110010000001001010100100110011000100110100000000100101110000101000000011000111100001000000000011010001111100010011001000000100010111100010011001010011000110000001010", "x": "100011110000110011001101001101100111110000100110101100110101101111010110111111101101001101111111110101111101101010011110111011110111001101110001111011101111011110111100111101111011011101011101010011001111101101101110010111111111100110101011001111001110110000001111011100110100011011111111100010111010011011001000011001001100101000011101101110111000111111110000110111000011110001110010111010111001011011010111101101100010111011001110011000110110110101111111100111111111101100011110111010011111111101011000010111111011010101101101110110001010000111011111110101001111011011101011000100111011111010110111011111110001011010011111111011111100110110010111101010011011111111111001111110010111111110101111101101011101010111110011011111001001111101111101111011011101111011101010111101011010001111011111011100101011111010111011011101101111100111101111110111111011000001011100100111101100111001011010011", "c": "202022022120222121221120222022002100222221212222222201001212200202122212122222122220122202220222001122022222220222222102121102222222211100202222112211102220222221222202020222022012212120202211210022212222222220212120210121220212120212121111221220210122022200012200212200021020212222220222120012202000222120001000121211002211202120200202002010111112222022220122212222022002202020220220212121022022211122222121222201221112222222112202120021011221201020120022001202012210222211201222212202002222002202022222001022220020121202202210211222210020022100112101222000022212222222100222102210102010222022121220120202201022222122112022201022020021212220222020222122212210020221122010111222202022112220022201220200222110020002120122121102121202111220220002202102122211212022202002222212122220200222222021202102221102220210221220212202022221202122202220210222221022201200222102111022200212222012212210202", "p": "202221222022222212202212220212001202022022001211022202022022022200222222202222222212222222222222002222222222212022021202220220120202222022200221222222222220122222222222222122022022202222121222220012122220222010222210220222222222222222222222012201222222222002021222122222222012221212222022212002200220112122000000222222202212202220122222202222222222222202022211200212001002202020020022222210222022222222222222222112222222012222221222222222222222222202220020222122222222102220222222222202202222202002222112202222122022212222000122222000222020222202202202102200221222222202222122220220200220222021222200222202220222112222220202221221220222222220220020222221122120202222222222222222201022202222202022210202012222200222220212222222212220222220222202222221222222222222022201122220221212022222212012202222022220222222222222202222222120120202202220220022202022022222002222220222222200222022222122201", "a": "000001000000000001010000001011011000100000100111100000010000000011000000000011000010000100000001000001000001010000000000010000101000000000001000000000000010001100000010100000001000110001100000000010100100000000000010000000010000010000010000110000000010000010001000100000100010010000001000000000010010110110100000000000000000100000100011000000000001000100100011000010011000000100000000100010000000000000000000011101010000100001001001000000000000100000010010010100001010101000010000010001000010000101000010000100010000010000101001000101000010000000010000100001001001100010000100001000001000010001001010011000000001110000000000000001000100000100010000101001001000000000010100001000001000000000001000010000000000010100000010000000010000100000111000000000000000000010000010100001001010000100000010110000000000000000000001000000000110100010000101000000100100000000010001000010000000001000000000100"};
+  var CYAN = "#46DCEE", CIEL = "#A9BEFF", MENTHE = "#6FE6B8", ARDOISE = "#5C7C92";
+  var MODES = {
+    survie: { regroupe: false, groupes: [["Ont survécu", CYAN], ["N'ont pas survécu", ARDOISE]], de: function (i) { return PASSAGERS.s[i] === "1" ? 0 : 1; } },
+    sexe: { regroupe: true, groupes: [["Femmes", CYAN], ["Hommes", CIEL]], de: function (i) { return Number(PASSAGERS.x[i]); } },
+    classe: { regroupe: true, groupes: [["1re classe", CYAN], ["2e classe", CIEL], ["3e classe", MENTHE]], de: function (i) { return Number(PASSAGERS.c[i]); } },
+    port: { regroupe: true, groupes: [["Cherbourg", CYAN], ["Queenstown", CIEL], ["Southampton", MENTHE]], de: function (i) { return Number(PASSAGERS.p[i]); } },
+    age: { regroupe: true, groupes: [["Âge connu", CYAN], ["Âge manquant", CIEL]], de: function (i) { return Number(PASSAGERS.a[i]); } }
+  };
+  var grille = document.getElementById("grille"), carres = [], modeActuel = "survie";
+  for (var k = 0; k < 891; k++) {
+    var q = document.createElement("i");
+    q.style.animationDelay = (k % 33) * 24 + (Math.floor(k / 33) * 6) + "ms";
+    grille.appendChild(q); carres.push(q);
+  }
+  function pct(a, b) { return Math.round((100 * a) / b); }
+  function colorer(nom, animer) {
+    var m = MODES[nom], avant = null, i;
+    if (animer) avant = carres.map(function (c) { return c.getBoundingClientRect(); });
+    var cle = [];
+    for (i = 0; i < 891; i++) cle.push({ i: i, g: m.de(i), v: PASSAGERS.s[i] === "1" });
+    if (m.regroupe) cle.sort(function (a, b) { return a.g - b.g || (b.v - a.v) || a.i - b.i; });
+    else cle.sort(function (a, b) { return a.i - b.i; });
+    var total = m.groupes.map(function () { return 0; }), vivants = total.slice();
+    cle.forEach(function (c, pos) {
+      var el = carres[c.i];
+      el.style.order = pos;
+      el.style.setProperty("--c", m.groupes[c.g][1]);
+      el.style.setProperty("--o", nom === "survie" ? (c.v ? 1 : 0.34) : (c.v ? 1 : 0.2));
+      total[c.g]++; if (c.v) vivants[c.g]++;
+    });
+    if (animer) {
+      carres.forEach(function (c, idx) {
+        var a = avant[idx], b = c.getBoundingClientRect();
+        c.style.animation = "none"; c.style.transition = "none";
+        c.style.transform = "translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px)";
+      });
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        carres.forEach(function (c, idx) { c.style.transition = ""; c.style.transitionDelay = ((idx * 7) % 160) + "ms"; c.style.transform = ""; });
+      }); });
+    }
+    document.getElementById("m-legende").innerHTML = m.groupes.map(function (g, j) {
+      var texte = nom === "survie" ? "<b>" + total[j] + "</b> passagers, soit " + pct(total[j], 891) + " %" : "<b>" + total[j] + "</b> passagers · <b>" + pct(vivants[j], total[j]) + " %</b> ont survécu";
+      return '<li><i style="--c:' + g[1] + '"></i><span><b>' + g[0] + "</b> · " + texte + "</span></li>";
+    }).join("");
+    document.querySelectorAll(".m-choix button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m === nom)); });
+    modeActuel = nom;
+  }
+  document.querySelectorAll(".m-choix button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      colorer(b.dataset.m, !reduit && b.dataset.m !== modeActuel);
+    });
+  });
+  colorer("survie", false);
 
   /* ---- départ : sélection depuis le lien, balayage du sonar, étapes qui s'allument ---- */
   if (!depuisHash()) render();
