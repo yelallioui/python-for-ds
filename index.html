@@ -237,6 +237,40 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .m-legende li i { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--c); transform: translateY(1px); }
 .m-legende b { color: var(--hero-fg); font-weight: 600; }
 .mosaique footer { padding: 11px 20px 14px; border-top: 1px solid var(--hero-line); font-size: 0.84rem; color: var(--hero-mute); }
+.m-zone { display: flex; align-items: center; justify-content: center; }
+.grille { grid-template-columns: repeat(var(--cols, 33), minmax(0, 1fr)); align-content: start; width: 100%; }
+.defiler { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; color: var(--hero-mute); text-decoration: none; }
+.defiler:hover { color: var(--hero-fg); }
+.defiler svg { width: 16px; height: 16px; animation: rebond 2.2s ease-in-out infinite; }
+@keyframes rebond { 0%, 70%, 100% { transform: translateY(0); } 85% { transform: translateY(4px); } }
+
+/* l'en-tête occupe exactement la hauteur de l'écran, barre de navigation comprise : la section suivante commence au bord bas */
+:root { --nav: 57px; --pad-haut: 72px; --pad-bas: 40px; }
+.hero { min-height: calc(100vh - var(--nav)); min-height: calc(100svh - var(--nav)); }
+@media (min-width: 1001px) and (min-height: 440px) {
+  .hero { height: calc(100vh - var(--nav)); height: calc(100svh - var(--nav)); min-height: 0; display: flex; }
+  .hero .band { width: 100%; height: 100%; padding-block: clamp(14px, 3vh, 40px) clamp(38px, 6.2vh, 60px); }
+  .hero-grid { height: 100%; grid-template-rows: minmax(0, 1fr); align-items: center; }
+  .signature { margin-bottom: clamp(10px, 2.6vh, 26px); }
+  .hero .eyebrow { margin-bottom: clamp(6px, 1.4vh, 12px); }
+  .hero h1 { font-size: clamp(2.3rem, min(6.6vw, 8.8vh), 5.8rem); }
+  .hero .sub { font-size: clamp(0.95rem, 2vh, 1.15rem); margin-top: clamp(10px, 2.2vh, 22px); }
+  .cta { margin-top: clamp(14px, 3vh, 30px); }
+  .cta .btn { min-height: clamp(40px, 5.6vh, 46px); }
+  .chiffres { margin-top: clamp(14px, 3.4vh, 34px); }
+  .mosaique { display: flex; flex-direction: column; height: 100%; max-height: 800px; align-self: center; }
+  .m-corps { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: clamp(10px, 2vh, 18px); }
+  .m-titre { margin-bottom: clamp(6px, 1.4vh, 12px); }
+  .m-choix { margin-bottom: clamp(8px, 1.8vh, 16px); }
+  .m-zone { flex: 1; min-height: 0; }
+  .m-legende { margin-top: clamp(8px, 1.8vh, 16px); height: 5rem; min-height: 0; }
+}
+@media (min-width: 1001px) and (min-height: 440px) and (max-height: 760px) { .mosaique footer { display: none; } }
+@media (min-width: 1001px) and (min-height: 440px) and (max-height: 600px) { .hero .sub, .hero .eyebrow { display: none; } }
+@media (max-width: 1000px), (max-height: 439px) {
+  .hero-grid > div:first-child { min-height: calc(100vh - var(--nav) - var(--pad-haut) - var(--pad-bas)); min-height: calc(100svh - var(--nav) - var(--pad-haut) - var(--pad-bas)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .defiler { bottom: auto; top: calc(100vh - var(--nav) - 44px); top: calc(100svh - var(--nav) - 44px); }
+}
 
 /* contact */
 .contact { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; padding: 36px; border: 1px solid var(--hero-line); border-radius: 20px; background: linear-gradient(135deg, var(--hero-soft), color-mix(in srgb, var(--hero-bg) 70%, transparent)); }
@@ -364,6 +398,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
 @media (max-width: 640px) {
   .band { padding-block: 52px; }
   .hero .band { padding-block: 44px 28px; }
+  :root { --pad-haut: 44px; --pad-bas: 28px; }
   .nav ul li:nth-child(-n+4) { display: none; }
   .feuilles { grid-template-columns: minmax(0, 1fr); }
   .vis-tete, .vis-nav, .vis-pied { padding-inline: 14px; }
@@ -378,6 +413,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .grille i { animation: none; transition: none; }
+  .defiler svg { animation: none; }
   .btn.pulse { animation: none; }
   .barre-action { transition: none; }
   .sonar.go { animation: none; }
@@ -449,13 +485,14 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
             <button type="button" data-m="port" aria-pressed="false">Port</button>
             <button type="button" data-m="age" aria-pressed="false">Âge</button>
           </div>
-          <div class="grille" id="grille" aria-hidden="true"></div>
+          <div class="m-zone" id="m-zone"><div class="grille" id="grille" aria-hidden="true"></div></div>
           <ul class="m-legende" id="m-legende" aria-live="polite"></ul>
         </div>
         <footer>Qui a survécu au naufrage, et pourquoi ? C'est la question de tout le module.</footer>
       </div>
     </div>
   </div>
+  <a class="defiler" href="#chaine" aria-label="Voir la chaîne de la donnée, plus bas">La chaîne de la donnée <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
 </header>
 
 <section class="chaine dark" id="chaine">
@@ -949,6 +986,22 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     q.style.animationDelay = (k % 33) * 24 + (Math.floor(k / 33) * 6) + "ms";
     grille.appendChild(q); carres.push(q);
   }
+  /* la mosaïque s'adapte à la place que l'en-tête lui laisse : le nombre de colonnes est choisi pour que les 891 carrés, les plus grands possible, tiennent dans la zone */
+  var zone = document.getElementById("m-zone"), empile = window.matchMedia("(max-width: 1000px), (max-height: 439px)");
+  function ajuster() {
+    var W = zone.clientWidth, H = zone.clientHeight, cols = 33, meilleur = 0, n, lignes, cote;
+    if (!empile.matches && W > 0 && H > 0) {
+      cols = 99;
+      for (n = 24; n <= 99; n++) {
+        lignes = Math.ceil(891 / n); cote = (W - 2 * (n - 1)) / n;
+        if (lignes * cote + 2 * (lignes - 1) <= H - 1 && cote > meilleur) { meilleur = cote; cols = n; }
+      }
+    }
+    if (grille.style.getPropertyValue("--cols") !== String(cols)) grille.style.setProperty("--cols", cols);
+  }
+  if (window.ResizeObserver) new ResizeObserver(ajuster).observe(zone); else window.addEventListener("resize", ajuster);
+  empile.addEventListener ? empile.addEventListener("change", ajuster) : null;
+  ajuster();
   function pct(a, b) { return Math.round((100 * a) / b); }
   function colorer(nom, animer) {
     var m = MODES[nom], avant = null, i;
