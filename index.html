@@ -62,7 +62,7 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .dark :focus-visible { outline-color: var(--hero-accent); }
-section[id] { scroll-margin-top: 76px; }
+section[id], #haut { scroll-margin-top: var(--nav); }
 
 .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .band { padding-block: 72px; }
@@ -130,7 +130,6 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 
 /* la chaîne de la donnée */
 .chaine { background: linear-gradient(180deg, var(--hero-bg), var(--hero-bg-2)); }
-.chaine .band { padding-top: 24px; }
 .chaine-tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .parcours { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; color: var(--hero-mute); }
 .segments { display: flex; gap: 4px; }
@@ -142,7 +141,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 
 .matrix-scroll { margin-top: 26px; overflow-x: auto; border: 1px solid var(--hero-line); border-radius: 16px; background: color-mix(in srgb, var(--hero-bg) 60%, transparent); }
 .matrix-wrap { position: relative; min-width: 880px; padding: 14px 18px 18px 14px; }
-.matrix { display: grid; grid-template-columns: var(--lab-w) repeat(10, minmax(0, 1fr)); grid-template-rows: 30px 30px repeat(6, 64px); }
+.matrix { display: grid; grid-template-columns: var(--lab-w) repeat(10, minmax(0, 1fr)); grid-template-rows: 30px 30px repeat(6, var(--rang, 64px)); }
 .etape { justify-self: center; align-self: center; white-space: nowrap; border: 0; background: none; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 500; color: var(--hero-mute); cursor: pointer; position: relative; z-index: 3; transition: color .2s ease, background .2s ease; }
 .etape:hover { color: var(--hero-fg); background: var(--hero-soft); }
 .etape.on { color: var(--hero-accent-ink); background: var(--hero-accent); }
@@ -159,7 +158,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .rowhead.sel .t { color: var(--hero-fg); }
 .rowhead .ok, .bar .ok { display: none; width: 16px; height: 16px; flex: none; color: var(--hero-accent); }
 .fait .ok { display: inline-block; }
-.bar { align-self: center; height: 44px; margin: 0 5px; border-radius: 12px; border: 1.6px solid var(--hero-accent); background: color-mix(in srgb, var(--hero-accent) 10%, transparent); color: var(--hero-fg); font-weight: 600; font-size: 0.86rem; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 8px; cursor: pointer; z-index: 2; min-width: 0; transition: background .2s ease, transform .2s ease, opacity .2s ease, box-shadow .2s ease; }
+.bar { align-self: center; height: calc(var(--rang, 64px) - 20px); margin: 0 5px; border-radius: 12px; border: 1.6px solid var(--hero-accent); background: color-mix(in srgb, var(--hero-accent) 10%, transparent); color: var(--hero-fg); font-weight: 600; font-size: 0.86rem; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 8px; cursor: pointer; z-index: 2; min-width: 0; transition: background .2s ease, transform .2s ease, opacity .2s ease, box-shadow .2s ease; }
 .bar span { overflow: hidden; white-space: normal; text-align: center; line-height: 1.15; }
 .bar:hover { background: color-mix(in srgb, var(--hero-accent) 24%, transparent); transform: translateY(-1px); }
 .bar.sel, .bar.hit { background: var(--hero-accent); color: var(--hero-accent-ink); box-shadow: 0 8px 28px -10px var(--hero-accent); }
@@ -239,8 +238,11 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .mosaique footer { padding: 11px 20px 14px; border-top: 1px solid var(--hero-line); font-size: 0.84rem; color: var(--hero-mute); }
 .m-zone { display: flex; align-items: center; justify-content: center; }
 .grille { grid-template-columns: repeat(var(--cols, 33), minmax(0, 1fr)); align-content: start; width: 100%; }
-.defiler { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; color: var(--hero-mute); text-decoration: none; }
-.defiler:hover { color: var(--hero-fg); }
+.defiler { position: absolute; left: 50%; bottom: 8px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.defiler:hover { color: var(--ink); background: var(--accent-soft); }
+.dark .defiler { color: var(--hero-mute); }
+.dark .defiler:hover { color: var(--hero-fg); background: var(--hero-soft); }
+.defiler.haut svg { animation: none; }
 .defiler svg { width: 16px; height: 16px; animation: rebond 2.2s ease-in-out infinite; }
 @keyframes rebond { 0%, 70%, 100% { transform: translateY(0); } 85% { transform: translateY(4px); } }
 
@@ -269,7 +271,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 @media (min-width: 1001px) and (min-height: 440px) and (max-height: 600px) { .hero .sub, .hero .eyebrow { display: none; } }
 @media (max-width: 1000px), (max-height: 439px) {
   .hero-grid > div:first-child { min-height: calc(100vh - var(--nav) - var(--pad-haut) - var(--pad-bas)); min-height: calc(100svh - var(--nav) - var(--pad-haut) - var(--pad-bas)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-  .defiler { bottom: auto; top: calc(100vh - var(--nav) - 44px); top: calc(100svh - var(--nav) - 44px); }
+  .hero .defiler { bottom: auto; top: calc(100vh - var(--nav) - 44px); top: calc(100svh - var(--nav) - 44px); }
 }
 
 /* contact */
@@ -284,8 +286,6 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .nav li.cta-nav a:hover { filter: brightness(1.1); background: var(--accent); }
 
 /* aide-mémoire : des feuilles A4 paysage, avec un onglet de couleur par séance */
-.feuilles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; margin-top: 40px; }
-.feuille { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding-top: 28px; }
 .vignette { position: relative; display: block; width: 100%; padding: 0; border: 0; border-top: 5px solid var(--teinte); background: #FFFFFF; border-radius: 6px; cursor: pointer; aspect-ratio: 841 / 595;
   box-shadow: 0 1px 0 var(--line), 0 22px 36px -24px rgba(10, 34, 48, 0.6), 0 3px 8px -3px rgba(10, 34, 48, 0.3); transition: transform .28s ease, box-shadow .28s ease; }
 .vignette img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 0 0 6px 6px; }
@@ -293,11 +293,6 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .onglet { position: absolute; top: -33px; left: 14px; padding: 6px 16px 5px; background: var(--teinte); color: #FFFFFF; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; border-radius: 9px 9px 0 0; }
 .voir { position: absolute; inset: auto 0 0 0; border-radius: 0 0 6px 6px; padding: 36px 16px 14px; display: flex; justify-content: flex-end; background: linear-gradient(180deg, transparent, rgba(4, 20, 29, 0.78)); color: #FFFFFF; font-weight: 600; font-size: 0.9rem; opacity: 0; transition: opacity .25s ease; }
 .vignette:hover .voir, .vignette:focus-visible .voir { opacity: 1; }
-.feuille-pied { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
-.feuille-pied h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
-.feuille-pied p { margin: 2px 0 0; font-size: 0.84rem; color: var(--ink-2); }
-.feuille-pied .btn { min-height: 40px; padding: 8px 18px; font-size: 0.88rem; }
-.feuille.sel .vignette { outline: 3px solid var(--accent); outline-offset: 5px; }
 .memo-aide { margin: 28px 0 0; padding: 14px 18px; border-radius: 12px; background: var(--accent-soft); font-size: 0.93rem; max-width: 84ch; }
 .mini-feuille { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin-top: 26px; padding: 10px; border: 1px solid var(--hero-line); border-radius: 12px; background: color-mix(in srgb, var(--hero-bg) 60%, transparent); cursor: pointer; }
 .mini-feuille:hover { background: var(--hero-soft); }
@@ -391,7 +386,6 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   .contact { grid-template-columns: minmax(0, 1fr); padding: 26px; }
   .barre-action .btn, .ba-choix { width: 100%; }
   .barre-action .btn { justify-content: center; }
-  .feuilles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .auteur-grid { grid-template-columns: minmax(0, 1fr); text-align: left; }
   .portrait-cadre { width: min(70%, 260px); margin: 12px auto 12px 12px; }
 }
@@ -400,13 +394,118 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   .hero .band { padding-block: 44px 28px; }
   :root { --pad-haut: 44px; --pad-bas: 28px; }
   .nav ul li:nth-child(-n+4) { display: none; }
-  .feuilles { grid-template-columns: minmax(0, 1fr); }
   .vis-tete, .vis-nav, .vis-pied { padding-inline: 14px; }
   .vis-corps { padding: 0 14px; }
   :root { --lab-w: 168px; }
   .rowhead .t { font-size: 0.82rem; }
   .faits div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .detail { padding: 20px; }
+}
+
+/* chaque section occupe l'écran : elle commence sous la barre de navigation et fait au moins la hauteur de l'écran, contenu centré */
+.ecran { position: relative; min-height: calc(100vh - var(--nav)); min-height: calc(100svh - var(--nav)); display: flex; flex-direction: column; justify-content: center; }
+.ecran > .wrap { width: 100%; }
+.ecran > .wrap.band { padding-block: clamp(18px, 4vh, 52px) clamp(46px, 7vh, 70px); }
+#chaine > .wrap.band { padding-bottom: clamp(84px, 12vh, 104px); }      /* la barre « Démarrer » flotte en bas de la frise */
+#chaine .chaine-tete .lede { max-width: 92ch; }
+#seance .detail { margin-top: 0; padding: clamp(16px, 2.8vh, 28px) clamp(20px, 2.4vw, 28px); }
+.chaine { --chaine-fixe: 430px; }
+.matrix { --rang: clamp(40px, calc((100vh - var(--nav) - var(--chaine-fixe)) / 6), 66px); --rang: clamp(40px, calc((100svh - var(--nav) - var(--chaine-fixe)) / 6), 66px); }
+.matrix-scroll { margin-top: clamp(10px, 2.4vh, 26px); }
+.dernier { min-height: calc(100vh - var(--nav)); min-height: calc(100svh - var(--nav)); display: flex; flex-direction: column; }
+.dernier > .ecran { flex: 1; min-height: 0; }
+#contact { background: radial-gradient(circle at 80% 30%, var(--hero-glow) 0, transparent 50%), var(--hero-bg); }
+#contact .contact { margin-top: 0; padding: clamp(22px, 5vh, 44px) clamp(22px, 3vw, 40px); }
+#contact .contact .de { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hero-accent); margin: 0 0 12px; }
+#contact .contact h3 { font-size: clamp(1.6rem, min(3.4vw, 5.4vh), 2.7rem); }
+
+/* aide-mémoire : la liste des six feuilles et la feuille choisie en grand */
+:root { --memo-fixe: 445px; }
+.memo-vue { display: grid; grid-template-columns: minmax(240px, 330px) auto; justify-content: center; align-items: center; gap: 18px clamp(20px, 3vw, 44px); margin-top: clamp(12px, 3vh, 30px); }
+.memo-liste { display: grid; gap: clamp(5px, 1vh, 9px); }
+.memo-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: clamp(7px, 1.5vh, 12px) 14px; border: 1px solid var(--line); border-left: 5px solid var(--teinte); border-radius: 12px; background: var(--surface); cursor: pointer; transition: background .2s ease, box-shadow .2s ease; }
+.memo-item:hover { background: var(--surface-2); }
+.memo-item .tab { flex: none; min-width: 2.7rem; padding: 4px 0; text-align: center; border-radius: 8px; background: var(--teinte); color: #FFFFFF; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; }
+.memo-item b { display: block; font-size: 0.95rem; line-height: 1.25; }
+.memo-item i { display: block; margin-top: 1px; font-style: normal; font-size: 0.78rem; color: var(--ink-2); }
+.memo-item[aria-pressed="true"] { background: var(--surface); box-shadow: 0 0 0 2px var(--teinte), 0 14px 26px -18px var(--teinte); }
+.memo-scene { display: grid; gap: clamp(8px, 1.6vh, 14px); justify-items: stretch; }
+.memo-feuille { width: min(calc((100vh - var(--nav) - var(--memo-fixe)) * 1.413), calc(100vw - 32px - 330px - 44px), 780px); width: min(calc((100svh - var(--nav) - var(--memo-fixe)) * 1.413), calc(100vw - 32px - 330px - 44px), 780px); min-width: 300px; cursor: zoom-in; }
+.memo-feuille img { transition: opacity .25s ease; }
+.memo-feuille img.change { opacity: 0.25; }
+.memo-legende { display: none; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.015em; }
+.memo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.memo-actions .vis-pages button { color: var(--ink-2); border-color: var(--line); }
+.memo-actions .vis-pages button:hover { background: var(--accent-soft); color: var(--ink); }
+.memo-actions .vis-pages button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.memo-actions .btn { min-height: 40px; padding: 8px 18px; font-size: 0.9rem; }
+.memo-actions .btn-primary { margin-left: auto; }
+.memo-aide { margin-top: clamp(10px, 2vh, 22px); }
+
+/* accès rapide */
+#acces .table-scroll { margin-top: clamp(12px, 2.6vh, 28px); }
+#acces table { font-size: 0.88rem; line-height: 1.3; }
+#acces th, #acces td { padding: clamp(4px, 0.9vh, 10px) 12px; }
+#acces td .o { font-size: 0.78rem; }
+#acces td.mono { font-size: 0.8rem; }
+#acces td .btn { min-height: 34px; padding: 5px 14px; font-size: 0.84rem; }
+#acces .avert { max-width: none; margin-top: clamp(10px, 2vh, 22px); padding: 10px 16px; }
+@media (min-width: 1001px) { #acces td.depot { flex-direction: row; flex-wrap: nowrap; white-space: nowrap; align-items: center; gap: 4px 12px; } }
+
+/* démarrer */
+#demarrer .etapes { margin-top: clamp(14px, 3vh, 30px); gap: clamp(12px, 2vw, 20px); }
+#demarrer .etapes li { padding: clamp(14px, 2.6vh, 24px); }
+#demarrer .etapes li::before { width: 30px; height: 30px; margin-bottom: clamp(6px, 1.3vh, 12px); }
+#demarrer .etapes h3 { font-size: 1.2rem; }
+#demarrer .faq { max-width: none; margin-top: clamp(14px, 3.4vh, 36px); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px 14px; }
+#demarrer .faq h3 { grid-column: 1 / -1; font-size: 1.25rem; margin-bottom: 0; }
+#demarrer .faq summary { padding-block: clamp(9px, 1.7vh, 14px); }
+
+/* auteur */
+@media (min-width: 1001px) {
+  .auteur h2 { font-size: clamp(2.1rem, min(5.6vw, 8.4vh), 4.2rem); }
+  .auteur .titre { margin-top: clamp(8px, 1.8vh, 16px); }
+  .auteur .bio { margin-top: clamp(10px, 2.2vh, 22px); }
+  .domaines { margin-top: clamp(10px, 2.2vh, 22px); }
+  .liens-auteur { margin-top: clamp(12px, 2.6vh, 28px); }
+  .portrait-cadre { width: min(100%, 320px, 44vh); }
+}
+
+@media (max-height: 880px) {
+  .lede-opt, .memo-aide { display: none; }
+  :root { --memo-fixe: 262px; }
+}
+@media (min-width: 1001px) and (max-height: 700px) {
+  #acces .avert { font-size: 0.8rem; padding: 6px 12px; line-height: 1.3; margin-top: 8px; }
+  #acces h2 { font-size: 1.8rem; }
+  #acces td .btn { min-height: 30px; padding: 4px 12px; }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  #demarrer .etapes p { font-size: 0.88rem; line-height: 1.4; margin-bottom: 6px; }
+  #demarrer .etapes h3 { font-size: 1.1rem; margin-bottom: 4px; }
+  #demarrer .faq summary { padding-block: 8px; }
+  #demarrer .eyebrow { margin-bottom: 6px; }
+}
+@media (min-width: 1001px) and (max-height: 800px) {
+  #acces td:nth-child(2) .o { display: none; }
+  #acces .eyebrow { margin-bottom: 6px; }
+  #acces .table-scroll { margin-top: 10px; }
+  #acces .avert { font-size: 0.86rem; padding: 8px 14px; }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  #chaine .chaine-tete .lede { display: none; }
+  .chaine { --chaine-fixe: 385px; }
+}
+@media (max-width: 1000px) {
+  .memo-vue { grid-template-columns: minmax(0, 1fr); }
+  .memo-liste { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .memo-item { justify-content: center; padding: 8px 0; border-left-width: 1px; border-top: 4px solid var(--teinte); }
+  .memo-item > span:last-child { display: none; }
+  .memo-legende { display: block; }
+  .memo-scene { padding-top: 30px; }
+  .memo-feuille { width: 100%; min-width: 0; }
+  #demarrer .faq { grid-template-columns: minmax(0, 1fr); }
+  .lede-opt, .memo-aide { display: block; }
 }
 .defile { display: none; }
 @media (max-width: 900px) { .defile { display: block; } }
@@ -495,13 +594,14 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   <a class="defiler" href="#chaine" aria-label="Voir la chaîne de la donnée, plus bas">La chaîne de la donnée <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
 </header>
 
-<section class="chaine dark" id="chaine">
+<div class="chaine dark">
+<section class="ecran" id="chaine">
   <div class="wrap band">
     <div class="chaine-tete">
       <div>
         <p class="eyebrow">De Python à la data science</p>
         <h2>La chaîne de la donnée</h2>
-        <p class="lede">Dix étapes, six séances, un outil par séance : c'est le schéma de chaque cours. Cliquez sur une séance pour la démarrer, ou sur une étape pour voir quelles séances la travaillent.</p>
+        <p class="lede">Dix étapes, six séances, un outil par séance : c'est le schéma de chaque cours.</p>
       </div>
       <div class="parcours" aria-label="Mon parcours">
         <span>Mon parcours</span>
@@ -518,28 +618,46 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
       </div>
     </div>
     <p class="indice defile">Faites glisser la frise vers la droite pour voir toutes les étapes, ou touchez le nom d'une séance.</p>
-    <p class="indice">Votre progression est gardée dans ce navigateur seulement. Le lien d'une séance se partage : <span class="mono">#s3</span>.</p>
+    <p class="indice"><strong>Cliquez sur une séance pour la démarrer, ou sur une étape pour voir quelles séances la travaillent.</strong> Votre progression est gardée dans ce navigateur seulement ; le lien d'une séance se partage : <span class="mono">#s3</span>.</p>
     <div class="barre-action cache" id="barre-action" aria-live="polite"></div>
+  </div>
+</section>
 
+<section class="ecran" id="seance" aria-label="Détail de la séance choisie">
+  <div class="wrap band">
     <div class="detail" id="detail" aria-live="polite"></div>
   </div>
+  <a class="defiler" href="#memo" aria-label="Section suivante : Aide‑mémoire">Aide‑mémoire <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
 </section>
+</div>
 
-<section class="band" id="memo">
-  <div class="wrap">
+<section class="ecran" id="memo">
+  <div class="wrap band">
     <p class="eyebrow">Aide‑mémoire</p>
     <h2>Une feuille par séance</h2>
-    <p class="lede">Chaque feuille tient sur un recto‑verso A4 paysage : le <strong>recto pour comprendre</strong> (le chemin, les schémas), le <strong>verso pour utiliser</strong> (je veux… j'écris… je reçois, les pièges, l'auto‑test). Touchez une feuille pour la lire ici, ou téléchargez le PDF.</p>
-    <div class="feuilles" id="feuilles"></div>
+    <p class="lede lede-opt">Chaque feuille tient sur un recto‑verso A4 paysage : le <strong>recto pour comprendre</strong> (le chemin, les schémas), le <strong>verso pour utiliser</strong> (je veux… j'écris… je reçois, les pièges, l'auto‑test). Touchez une feuille pour la lire ici, ou téléchargez le PDF.</p>
+    <div class="memo-vue">
+      <div class="memo-liste" id="memo-liste" role="group" aria-label="Les six aide‑mémoire"></div>
+      <div class="memo-scene">
+        <button type="button" class="vignette memo-feuille" id="memo-feuille" aria-label="Lire l'aide‑mémoire en grand"><img id="memo-img" alt="" loading="lazy"><span class="onglet" id="memo-onglet">S1</span><span class="voir">Lire en grand</span></button>
+        <p class="memo-legende" id="memo-legende"></p>
+        <div class="memo-actions">
+          <div class="vis-pages" role="group" aria-label="Page de la feuille"><button type="button" id="memo-recto" aria-pressed="true" title="Recto : comprendre">Recto</button><button type="button" id="memo-verso" aria-pressed="false" title="Verso : utiliser">Verso</button></div>
+          <button type="button" class="btn btn-ghost" id="memo-plein">Lire en grand</button>
+          <a class="btn btn-primary" id="memo-dl" href="#" download>Télécharger le PDF</a>
+        </div>
+      </div>
+    </div>
     <p class="memo-aide"><strong>Pour imprimer :</strong> A4 paysage, recto‑verso, retournement sur le bord court. Chaque PDF fait deux pages.</p>
   </div>
+  <a class="defiler" href="#acces" aria-label="Section suivante : Accès rapide">Accès rapide <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
 </section>
 
-<section class="band" id="acces">
-  <div class="wrap">
+<section class="ecran" id="acces">
+  <div class="wrap band">
     <p class="eyebrow">Accès rapide</p>
     <h2>Les six séances, d'un coup d'œil</h2>
-    <p class="lede">Chaque séance a son dépôt. Le bouton crée votre propre copie ; les liens ouvrent les notebooks dans Colab. La dernière colonne montre le fichier que la séance produit et que la suivante reprend.</p>
+    <p class="lede lede-opt">Chaque séance a son dépôt. Le bouton crée votre propre copie ; les liens ouvrent les notebooks dans Colab. La dernière colonne montre le fichier que la séance produit et que la suivante reprend.</p>
     <div class="table-scroll">
       <table>
         <thead><tr><th>Séance</th><th>Titre</th><th>Partie 1</th><th>Mini‑projet</th><th>Vous produisez</th><th>Dépôt</th></tr></thead>
@@ -548,10 +666,11 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     </div>
     <p class="avert"><strong>À savoir :</strong> les liens Colab ouvrent la version d'origine, que vous ne pouvez pas enregistrer. Faites d'abord <strong>Fichier ▸ Enregistrer une copie dans Drive</strong>, ou travaillez dans votre propre dépôt (étape 1 ci‑dessous).</p>
   </div>
+  <a class="defiler" href="#demarrer" aria-label="Section suivante : Pour démarrer">Pour démarrer <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
 </section>
 
-<section class="band" id="demarrer" style="padding-top: 8px;">
-  <div class="wrap">
+<section class="ecran" id="demarrer">
+  <div class="wrap band">
     <p class="eyebrow">Pour démarrer</p>
     <h2>Trois étapes, à chaque séance</h2>
     <ol class="etapes">
@@ -580,9 +699,10 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
       <details><summary>Un ❌ ne part pas</summary><p>Ouvrez les indices 1, 2 puis 3 de l'exercice, et affichez vos variables avec <code>print</code>. Le contrôle lit votre résultat, pas votre méthode.</p></details>
     </div>
   </div>
+  <a class="defiler" href="#auteur" aria-label="Section suivante : L'auteur">L'auteur <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
 </section>
 
-<section class="auteur dark" id="auteur">
+<section class="auteur dark ecran" id="auteur">
   <div class="wrap band">
     <div class="auteur-grid">
       <div class="portrait-cadre">
@@ -611,7 +731,14 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
         </ul>
       </div>
     </div>
-    <div class="contact" id="contact">
+  </div>
+  <a class="defiler" href="#contact" aria-label="Section suivante : Contact">Contact <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
+</section>
+
+<div class="dernier">
+<section class="dark ecran" id="contact">
+  <div class="wrap band">
+    <div class="contact">
       <div>
         <p class="de">Formations · conférences · collaborations</p>
         <h3>Une formation à animer, un projet à mener ? Écrivons‑nous.</h3>
@@ -625,6 +752,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
       </div>
     </div>
   </div>
+  <a class="defiler haut" href="#haut" aria-label="Retour au début de la page">Retour en haut <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></a>
 </section>
 
 <footer class="pied">
@@ -633,6 +761,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     <p>© 2026 <strong>Pr. Youssouf EL ALLIOUI</strong> · USMS Khouribga · <a href="mailto:y.elallioui@usms.ma">y.elallioui@usms.ma</a></p>
   </div>
 </footer>
+</div>
 
 <dialog class="visionneuse" id="vis" aria-labelledby="vis-titre">
   <div class="vis-tete">
@@ -713,7 +842,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   var mpl = function (n) { return colab(n, "mini-projet-0" + n + "/mini-projet-0" + n + ".ipynb"); };
 
   /* ---- la frise : étapes en haut, séances en lignes, barres cliquables ---- */
-  var etapeBtns = [], cellsParCol = [], rowheads = [], bars = [], feuillesEls = [];
+  var etapeBtns = [], cellsParCol = [], rowheads = [], bars = [];
   ETAPES.forEach(function (nom, i) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "etape"; b.textContent = nom; b.dataset.e = String(i + 1);
@@ -775,8 +904,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
       bars[i].classList.toggle("dim", etat.mode === "etape" && !touche);
       bars[i].classList.toggle("fait", !!fait[s.n]);
       bars[i].setAttribute("aria-pressed", String(sel));
-      if (feuillesEls[i]) feuillesEls[i].classList.toggle("sel", sel);
-    });
+        });
     detail.innerHTML = etat.mode === "seance" ? panneauSeance(SEANCES[etat.n - 1]) : panneauEtape(etat.e);
     brancherPanneau();
     majBarre();
@@ -911,16 +1039,37 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     a.href = pdfDe(n); a.setAttribute("download", MEMO[n - 1].pdf);
     a.addEventListener("click", function (ev) { if (MAQUETTE) { ev.preventDefault(); toast("Maquette : dans la version publiée, ce bouton télécharge « " + MEMO[n - 1].pdf + " »."); } });
   }
-  var feuillesBloc = document.getElementById("feuilles");
+  var memoListe = document.getElementById("memo-liste"), memoImg = document.getElementById("memo-img"), memoSel = { n: 1, page: 0 };
   MEMO.forEach(function (m, i) {
-    var f = document.createElement("article");
-    f.className = "feuille"; f.style.setProperty("--teinte", TEINTES[i]);
-    f.innerHTML = '<button type="button" class="vignette" aria-label="Lire l\'aide-mémoire de la séance ' + m.n + " : " + m.titre + '"><img src="' + IMGM[m.n + "-1"] + '" alt="" loading="lazy"><span class="onglet">S' + m.n + '</span><span class="voir">Lire le recto‑verso</span></button>' +
-      '<div class="feuille-pied"><div><h3>' + m.titre + '</h3><p>2 pages · A4 paysage · PDF</p></div><a class="btn btn-primary" data-pdf="' + m.n + '">Télécharger</a></div>';
-    f.querySelector(".vignette").addEventListener("click", function () { ouvrirMemo(m.n, 0); });
-    liaisonPdf(f.querySelector("[data-pdf]"), m.n);
-    feuillesBloc.appendChild(f); feuillesEls.push(f);
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "memo-item"; b.style.setProperty("--teinte", TEINTES[i]); b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="tab">S' + m.n + "</span><span><b>" + m.titre + "</b><i>2 pages · A4 paysage · PDF</i></span>";
+    b.addEventListener("click", function () { choisirMemo(m.n, memoSel.page); });
+    memoListe.appendChild(b);
   });
+  function choisirMemo(n, page) {                           // la feuille montrée en grand dans la section ; la visionneuse reste le plein écran
+    var m = MEMO[n - 1], src = IMG[n + "-" + (page + 1)];
+    memoSel = { n: n, page: page };
+    document.getElementById("memo-feuille").style.setProperty("--teinte", TEINTES[n - 1]);
+    document.getElementById("memo-onglet").textContent = "S" + n;
+    document.getElementById("memo-legende").textContent = m.titre;
+    if (memoImg.getAttribute("src") !== src) {
+      memoImg.classList.add("change");
+      memoImg.onload = function () { memoImg.classList.remove("change"); };
+      memoImg.src = src;
+    }
+    memoImg.alt = "Aide-mémoire de la séance " + n + ", " + (page === 0 ? "recto : comprendre" : "verso : utiliser") + ". " + m.titre + ".";
+    memoListe.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-pressed", String(i + 1 === n)); });
+    document.getElementById("memo-recto").setAttribute("aria-pressed", String(page === 0));
+    document.getElementById("memo-verso").setAttribute("aria-pressed", String(page === 1));
+    var dl = document.getElementById("memo-dl"); dl.href = pdfDe(n); dl.setAttribute("download", m.pdf);
+  }
+  document.getElementById("memo-recto").addEventListener("click", function () { choisirMemo(memoSel.n, 0); });
+  document.getElementById("memo-verso").addEventListener("click", function () { choisirMemo(memoSel.n, 1); });
+  document.getElementById("memo-feuille").addEventListener("click", function () { ouvrirMemo(memoSel.n, memoSel.page); });
+  document.getElementById("memo-plein").addEventListener("click", function () { ouvrirMemo(memoSel.n, memoSel.page); });
+  document.getElementById("memo-dl").addEventListener("click", function (ev) { if (MAQUETTE) { ev.preventDefault(); toast("Maquette : dans la version publiée, ce bouton télécharge « " + MEMO[memoSel.n - 1].pdf + " »."); } });
+  choisirMemo(1, 0);
   var chips = document.getElementById("vis-seances");
   MEMO.forEach(function (m, i) {
     var b = document.createElement("button");
@@ -932,6 +1081,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   liaisonPdf(document.getElementById("vis-dl"), 1);
   function montrer(n, page) {
     courant = { n: n, page: page };
+    choisirMemo(n, page);
     var m = MEMO[n - 1];
     document.getElementById("vis-etiq").textContent = "Aide‑mémoire · séance " + n + " sur 6";
     document.getElementById("vis-titre").textContent = m.titre;
