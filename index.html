@@ -507,6 +507,24 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   #demarrer .faq { grid-template-columns: minmax(0, 1fr); }
   .lede-opt, .memo-aide { display: block; }
 }
+
+/* fiche du module */
+.fiche { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(16px, 4vh, 40px); }
+.fiche-total { margin: 0; display: grid; gap: 4px; }
+.fiche-total b { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, min(8vw, 12vh), 5.4rem); line-height: 1; letter-spacing: -0.03em; color: var(--hero-accent); }
+.fiche-total span { color: var(--hero-mute); font-size: 1.05rem; }
+.fiche-barre { display: flex; gap: 3px; list-style: none; margin: clamp(16px, 3.4vh, 30px) 0 0; padding: 0; }
+.fiche-barre li { min-width: 0; display: grid; gap: 6px; text-align: center; }
+.fiche-barre i { display: block; height: 16px; border-radius: 4px; background: var(--c); }
+.fiche-barre b { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--hero-fg); }
+.fiche-barre span { font-size: 0.74rem; color: var(--hero-mute); white-space: nowrap; }
+.fiche-detail { margin: clamp(12px, 2.4vh, 22px) 0 0; color: var(--hero-mute); font-size: 0.95rem; }
+.fiche-faits { margin: 0; }
+.fiche-faits div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 14px; padding: clamp(9px, 1.7vh, 15px) 0; border-bottom: 1px solid var(--hero-line); }
+.fiche-faits div:first-child { border-top: 1px solid var(--hero-line); }
+.fiche-faits dt { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hero-accent); padding-top: 3px; }
+.fiche-faits dd { margin: 0; color: var(--hero-fg); }
+@media (max-width: 1000px) { .fiche { grid-template-columns: minmax(0, 1fr); } .fiche-faits div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .defile { display: none; }
 @media (max-width: 900px) { .defile { display: block; } }
 @media (prefers-reduced-motion: reduce) {
@@ -532,7 +550,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
 <meta property="og:url" content="https://yelallioui.github.io/python-for-ds/">
 <meta property="og:image" content="https://yelallioui.github.io/python-for-ds/assets/apercu.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://yelallioui.github.io/python-for-ds/#auteur", "name": "Youssouf EL ALLIOUI", "honorificPrefix": "Pr.", "jobTitle": "Professeur-Chercheur en Informatique", "affiliation": {"@type": "CollegeOrUniversity", "name": "Université Sultan Moulay Slimane"}, "url": "https://yelallioui.github.io/", "sameAs": ["https://github.com/yelallioui", "https://orcid.org/0000-0001-7176-7434", "https://scholar.google.com/citations?hl=en&user=OeiqzH0AAAAJ", "https://www.researchgate.net/profile/Youssouf_El_Allioui", "https://www.linkedin.com/in/yelallioui"]}, {"@type": "Course", "name": "Python pour les sciences de données", "inLanguage": "fr", "description": "Python pour les sciences de données : six séances, un seul fil conducteur, le Titanic. La chaîne de la donnée en six séances, les notebooks à ouvrir dans Colab, une aide-mémoire par séance à télécharger. Un cours de Pr. Youssouf EL ALLIOUI, USMS Khouribga.", "url": "https://yelallioui.github.io/python-for-ds/", "provider": {"@id": "https://yelallioui.github.io/python-for-ds/#auteur"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "educationalLevel": "Master", "teaches": "Python, NumPy, Pandas, Matplotlib, Seaborn, SciPy, scikit-learn"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://yelallioui.github.io/python-for-ds/#auteur", "name": "Youssouf EL ALLIOUI", "honorificPrefix": "Pr.", "jobTitle": "Professeur-Chercheur en Informatique", "affiliation": {"@type": "CollegeOrUniversity", "name": "Université Sultan Moulay Slimane"}, "url": "https://yelallioui.github.io/", "sameAs": ["https://github.com/yelallioui", "https://orcid.org/0000-0001-7176-7434", "https://scholar.google.com/citations?hl=en&user=OeiqzH0AAAAJ", "https://www.researchgate.net/profile/Youssouf_El_Allioui", "https://www.linkedin.com/in/yelallioui"]}, {"@type": "Course", "name": "Python pour les sciences de données", "inLanguage": "fr", "description": "Python pour les sciences de données : six séances, un seul fil conducteur, le Titanic. La chaîne de la donnée en six séances, les notebooks à ouvrir dans Colab, une aide-mémoire par séance à télécharger. Un cours de Pr. Youssouf EL ALLIOUI, USMS Khouribga.", "url": "https://yelallioui.github.io/python-for-ds/", "provider": {"@id": "https://yelallioui.github.io/python-for-ds/#auteur"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "version": "1.0", "dateModified": "2026-12-09", "educationalLevel": "Master", "teaches": "Python, NumPy, Pandas, Matplotlib, Seaborn, SciPy, scikit-learn"}]}</script>
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body>
@@ -592,10 +610,33 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
       </div>
     </div>
   </div>
-  <a class="defiler" href="#chaine" aria-label="Voir la chaîne de la donnée, plus bas">La chaîne de la donnée <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
+  <a class="defiler" href="#module" aria-label="Section suivante : le module en bref">Le module en bref <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
 </header>
 
 <div class="chaine dark">
+<section class="ecran" id="module" aria-labelledby="module-titre">
+  <div class="wrap band">
+    <p class="eyebrow">Le module en bref</p>
+    <h2 id="module-titre">Fiche du module</h2>
+    <div class="fiche">
+      <div class="fiche-duree">
+        <p class="fiche-total"><b id="fiche-total">17 h 45</b><span>de travail pratique, en six séances</span></p>
+        <ul class="fiche-barre" id="fiche-barre" aria-label="Durée de chaque séance"></ul>
+        <p class="fiche-detail" id="fiche-detail">12 h de notebooks · 5 h 45 de mini‑projets</p>
+      </div>
+      <dl class="fiche-faits">
+        <div><dt>Public</dt><dd>Master IA‑GI, FPK / USMS</dd></div>
+        <div><dt>Prérequis</dt><dd>Notions de programmation. Rien à installer : Google Colab et un compte GitHub gratuit.</dd></div>
+        <div><dt>Façon de travailler</dt><dd>On ouvre les notebooks dans Colab et on code ; les ✅ et ❌ donnent le retour ; on remet son dépôt GitHub.</dd></div>
+        <div><dt>Évaluation</dt><dd>Un projet final sur un autre jeu que le Titanic ; le sujet et le calendrier sont donnés en cours.</dd></div>
+        <div><dt>Testé avec</dt><dd>Python 3.9 et 3.15 · pandas 2.2 et 3.1 · NumPy 1.26 et 2.5 · scikit‑learn 1.6 et 1.9</dd></div>
+        <div><dt>Version</dt><dd>1.0 · mise à jour le 9 décembre 2026</dd></div>
+      </dl>
+    </div>
+  </div>
+  <a class="defiler" href="#chaine" aria-label="Section suivante : la chaîne de la donnée">La chaîne de la donnée <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
+</section>
+
 <section class="ecran" id="chaine">
   <div class="wrap band">
     <div class="chaine-tete">
@@ -759,7 +800,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
 <footer class="pied">
   <div class="wrap">
     <p>Après les six séances : le <strong>projet final</strong>, sur un autre jeu que le Titanic. Le sujet et le calendrier vous seront donnés en cours.</p>
-    <p>© 2026 <strong>Pr. Youssouf EL ALLIOUI</strong> · USMS Khouribga · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license noopener">Licence CC BY-NC-SA 4.0</a> · <a href="mailto:y.elallioui@usms.ma">y.elallioui@usms.ma</a></p>
+    <p>© 2026 <strong>Pr. Youssouf EL ALLIOUI</strong> · USMS Khouribga · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license noopener">Licence CC BY-NC-SA 4.0</a> · Version 1.0 (9 décembre 2026) · <a href="mailto:y.elallioui@usms.ma">y.elallioui@usms.ma</a></p>
   </div>
 </footer>
 </div>
@@ -1017,6 +1058,21 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     ev.preventDefault(); choisirSeance(n); setTimeout(demarrer, 60);       // « Commencer par la séance 1 » mène droit au bouton Créer mon dépôt
   });
   window.addEventListener("hashchange", depuisHash);
+
+  /* ---- fiche du module : la durée de chaque séance (partie 1 + mini-projet), d'après les données de la frise ---- */
+  function minutes(texte) {
+    var h = /(\d+)\s*h(?:\s*(\d+))?/.exec(texte), m = /(\d+)\s*min/.exec(texte);
+    return h ? Number(h[1]) * 60 + Number(h[2] || 0) : (m ? Number(m[1]) : 0);
+  }
+  function duree(min) { return Math.floor(min / 60) + " h" + (min % 60 ? " " + (min % 60) : ""); }
+  var minP1 = SEANCES.map(function (s) { return minutes(s.p1.split(" · ")[1]); }), minMP = SEANCES.map(function (s) { return minutes(s.mp.split(" · ")[1]); });
+  var somme = function (t) { return t.reduce(function (a, b) { return a + b; }, 0); };
+  document.getElementById("fiche-total").textContent = duree(somme(minP1) + somme(minMP));
+  document.getElementById("fiche-detail").textContent = duree(somme(minP1)) + " de notebooks · " + duree(somme(minMP)) + " de mini\u2011projets";
+  document.getElementById("fiche-barre").innerHTML = SEANCES.map(function (s, i) {
+    var d = minP1[i] + minMP[i];
+    return '<li style="flex: ' + d + ' 1 0"><i style="--c:' + TEINTES[i] + '"></i><b>S' + s.n + "</b><span>" + duree(d) + "</span></li>";
+  }).join("");
 
   /* ---- accès rapide ---- */
   document.getElementById("tbody").innerHTML = SEANCES.map(function (s) {

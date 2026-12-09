@@ -28,6 +28,8 @@ Page d'accueil du module (Master IA‑GI · FPK / USMS) : la chaîne de la donn�
 
 Pour me citer : « Python pour les sciences de données », Pr. Youssouf EL ALLIOUI, USMS Khouribga, https://yelallioui.github.io/python-for-ds/, CC BY-NC-SA 4.0.
 
+_Version 1.0 · mise à jour le 9 décembre 2026._
+
 ## Tester en local
 
 ```bash
