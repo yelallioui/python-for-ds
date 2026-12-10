@@ -12,11 +12,16 @@ Page d'accueil du module (Master IA‑GI · FPK / USMS) : la chaîne de la donn�
 | `aide-memoire/Guide-S1…S6.pdf` | les six aide‑mémoire, deux pages A4 paysage chacun |
 | `aide-memoire/img/` | leurs pages en images, pour la visionneuse de la page |
 | `assets/` | portrait, image de partage |
+| `assets/figures/` | les graphiques de l'en-tête (SVG) et le script `figures_accueil.py` qui les dessine avec Matplotlib et Seaborn |
 | `LICENSE` | la licence CC BY-NC-SA 4.0 (texte officiel) |
 
 ## Les dépôts de séance
 
 [S1](https://github.com/yelallioui/python-for-ds-s01) · [S2](https://github.com/yelallioui/python-for-ds-s02) · [S3](https://github.com/yelallioui/python-for-ds-s03) · [S4](https://github.com/yelallioui/python-for-ds-s04) · [S5](https://github.com/yelallioui/python-for-ds-s05) · [S6](https://github.com/yelallioui/python-for-ds-s06)
+
+## Les graphiques de l'en-tête
+
+Les quatre graphiques qui s'affichent quand on touche « Sexe », « Classe », « Port » ou « Âge » sont de vraies figures **Matplotlib** et **Seaborn**, dessinées d'après le fichier du cours (`s4_titanic_enrichi.csv`, 891 passagers). Pour les refaire : `python assets/figures/figures_accueil.py --donnees s4_titanic_enrichi.csv --sortie figures` (le fichier est dans le dépôt [python-for-ds-s06](https://github.com/yelallioui/python-for-ds-s06), dossier `mini-projet-06/data/`).
 
 ## 📄 Licence
 
