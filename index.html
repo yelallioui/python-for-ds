@@ -458,6 +458,59 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   .memo-feuille.pres-diapo { width: min(calc((100vh - var(--nav) - var(--memo-fixe)) * 1.778), calc(100vw - 32px - 330px - 44px), 780px); width: min(calc((100svh - var(--nav) - var(--memo-fixe)) * 1.778), calc(100vw - 32px - 330px - 44px), 780px); cursor: pointer; }
 }
 .faits dd a { color: var(--hero-accent); text-decoration: underline; text-underline-offset: 3px; }
+/* visionneuse des diapos : la diapo en grand, une flèche de chaque côté, un curseur, un numéro à saisir */
+dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
+.dia { --dia-fixe: 262px; }
+.dia-corps { --dia-l: min(100%, calc((100vh - 24px - var(--dia-fixe)) * 1.778)); --dia-l: min(100%, calc((100svh - 24px - var(--dia-fixe)) * 1.778));
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "prec scene suiv" ". barre ."; align-items: center; gap: 0 14px; padding: 0 18px; }
+.dia-prec { grid-area: prec; }
+.dia-suiv { grid-area: suiv; }
+.dia-scene { grid-area: scene; position: relative; justify-self: center; aspect-ratio: 16 / 9; width: var(--dia-l); min-width: 0; background: #FFFFFF; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8); touch-action: pan-y; }
+.dia-scene img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; transition: opacity .18s ease; }
+.dia-scene.charge img { opacity: 0.45; }
+.dia-etat { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; color: #3A4A55; font-size: 0.95rem; background: #FFFFFF; }
+.dia-etat a { color: #007688; font-weight: 600; }
+.dia-etat i { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #D3EDF1; border-top-color: #007688; animation: dia-tour .8s linear infinite; }
+@keyframes dia-tour { to { transform: rotate(360deg); } }
+.dia-fleche { flex: none; display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--hero-line); background: var(--hero-soft); color: var(--hero-fg); cursor: pointer; transition: background .15s ease, transform .15s ease, opacity .15s ease; }
+.dia-fleche svg { width: 22px; height: 22px; }
+.dia-fleche:hover { background: var(--hero-accent); color: var(--hero-accent-ink); border-color: var(--hero-accent); }
+.dia-prec:hover { transform: translateX(-2px); }
+.dia-suiv:hover { transform: translateX(2px); }
+.dia-fleche[aria-disabled="true"] { opacity: 0.3; cursor: default; pointer-events: none; }
+.dia-barre { grid-area: barre; justify-self: center; width: var(--dia-l); padding: 12px 0 0; }
+.dia-curseur { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer; --p: 0%; }
+.dia-curseur::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--hero-accent) var(--p), var(--hero-line) var(--p)); }
+.dia-curseur::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; border: 2px solid var(--hero-bg); background: var(--hero-accent); box-shadow: 0 0 0 1px var(--hero-accent); }
+.dia-curseur::-moz-range-track { height: 4px; border-radius: 2px; background: var(--hero-line); }
+.dia-curseur::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--hero-accent); }
+.dia-curseur::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--hero-bg); background: var(--hero-accent); box-shadow: 0 0 0 1px var(--hero-accent); }
+.dia-pied { padding-top: 6px; }
+.dia-compteur { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 0.95rem; color: var(--hero-mute); font-variant-numeric: tabular-nums; }
+.dia-compteur input { width: 3.6em; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--hero-line); background: var(--hero-bg-2); color: var(--hero-fg); font: inherit; font-weight: 600; text-align: center; -moz-appearance: textfield; }
+.dia-compteur input::-webkit-outer-spin-button, .dia-compteur input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.dia-compteur b { color: var(--hero-fg); }
+.dia-pied .dia-aide { margin-right: auto; }
+@media (prefers-reduced-motion: reduce) { .dia-scene img, .dia-fleche { transition: none; } .dia-etat i { animation-duration: 2.4s; } }
+@media (max-width: 720px) {
+  .dia { --dia-fixe: 300px; }
+  .dia-corps { grid-template-columns: 44px minmax(0, 1fr) 44px; grid-template-areas: "scene scene scene" "prec barre suiv"; gap: 12px 8px; padding: 0 14px; }
+  .dia-scene { width: 100%; }
+  .dia-fleche { width: 44px; height: 44px; }
+  .dia-barre { width: 100%; padding: 0 6px; }
+  .dia-pied .dia-aide { display: none; }
+  .dia-pied .btn { margin-left: auto; }
+}
+@media (max-height: 760px) {
+  .dia { --dia-fixe: 214px; }
+  .dia .vis-tete { padding-top: 14px; padding-bottom: 2px; }
+  .dia .vis-tete .etiquette { display: none; }
+  .dia .vis-tete h3 { font-size: 1.25rem; }
+  .dia .vis-nav { padding-top: 4px; padding-bottom: 10px; }
+  .dia .vis-seances button, .dia .vis-pages button { padding-block: 4px; }
+  .dia-barre { padding-top: 8px; }
+  .dia .vis-pied { padding-block: 4px 12px; }
+}
 @media (min-width: 1001px) and (max-height: 700px) {                      /* la ligne « Diapos » de la fiche d'une séance : on resserre pour que la section tienne à l'écran */
   .faits { gap: 6px; margin-top: 12px; }
   .mini-feuille { margin-top: 16px; }
@@ -704,15 +757,15 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   <div class="wrap band">
     <p class="eyebrow">Présentations</p>
     <h2>Les diapos de chaque séance</h2>
-    <p class="lede lede-opt">Les six présentations du cours, en PDF : une quarantaine de diapos par séance, avec le plan de la séance en bas de chaque diapo. <strong>Ouvrez</strong>‑les dans votre navigateur ou <strong>téléchargez</strong>‑les : elles sont sous licence CC BY‑NC‑SA 4.0.</p>
+    <p class="lede lede-opt">Les six présentations du cours, en PDF : une quarantaine de diapos par séance, avec le plan de la séance en bas de chaque diapo. <strong>Feuilletez</strong>‑les ici, diapo après diapo, ou <strong>téléchargez</strong>‑les : elles sont sous licence CC BY‑NC‑SA 4.0.</p>
     <div class="memo-vue">
       <div class="memo-liste" id="pres-liste" role="group" aria-label="Les six présentations"></div>
       <div class="memo-scene">
-        <a class="vignette memo-feuille pres-diapo" id="pres-diapo" href="#" target="_blank" rel="noopener" aria-label="Ouvrir la présentation en PDF"><img id="pres-img" alt="" loading="lazy"><span class="onglet" id="pres-onglet">S1</span><span class="voir">Ouvrir le PDF</span></a>
+        <button type="button" class="vignette memo-feuille pres-diapo" id="pres-diapo" aria-label="Feuilleter la présentation en grand"><img id="pres-img" alt="" loading="lazy"><span class="onglet" id="pres-onglet">S1</span><span class="voir">Feuilleter les diapos</span></button>
         <p class="memo-legende" id="pres-legende"></p>
         <div class="memo-actions">
           <div class="vis-pages" id="pres-vues" role="group" aria-label="Diapo montrée"></div>
-          <a class="btn btn-ghost" id="pres-ouvrir" href="#" target="_blank" rel="noopener">Ouvrir</a>
+          <button type="button" class="btn btn-ghost" id="pres-ouvrir">Feuilleter</button>
           <a class="btn btn-primary" id="pres-dl" href="#" download>Télécharger le PDF</a>
         </div>
       </div>
@@ -872,6 +925,30 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     <a class="btn btn-primary" id="vis-dl" href="#" download>Télécharger le PDF</a>
   </div>
 </dialog>
+<dialog class="visionneuse dia" id="dia" aria-labelledby="dia-titre">
+  <div class="vis-tete">
+    <div><p class="etiquette" id="dia-etiq"></p><h3 id="dia-titre"></h3></div>
+    <button type="button" class="vis-fermer" id="dia-fermer" aria-label="Fermer la présentation">✕</button>
+  </div>
+  <div class="vis-nav">
+    <div class="vis-seances" id="dia-seances" role="group" aria-label="Choisir la séance"></div>
+    <div class="vis-pages" id="dia-reperes" role="group" aria-label="Aller à une diapo repère"></div>
+  </div>
+  <div class="dia-corps">
+    <button type="button" class="dia-fleche dia-prec" id="dia-prec" aria-label="Diapo précédente" title="Précédente (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="dia-scene" id="dia-scene">
+      <img id="dia-img" alt="" decoding="async">
+      <p class="dia-etat" id="dia-etat" hidden></p>
+    </div>
+    <button type="button" class="dia-fleche dia-suiv" id="dia-suiv" aria-label="Diapo suivante" title="Suivante (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="dia-barre"><input type="range" class="dia-curseur" id="dia-curseur" min="1" max="40" value="1" aria-label="Parcourir les diapos"></div>
+  </div>
+  <div class="vis-pied dia-pied">
+    <p class="dia-compteur" role="group" aria-label="Aller à une diapo">Diapo <input type="number" id="dia-aller" min="1" max="40" value="1" inputmode="numeric" aria-label="Numéro de la diapo"> sur <b id="dia-total">40</b></p>
+    <p class="dia-aide">Touches ← et → : diapo précédente ou suivante.</p>
+    <a class="btn btn-primary" id="dia-dl" href="#" download>Télécharger le PDF</a>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -919,7 +996,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   ];
   var IMG = {"1-1": "aide-memoire/img/S1-1.jpg", "1-2": "aide-memoire/img/S1-2.jpg", "2-1": "aide-memoire/img/S2-1.jpg", "2-2": "aide-memoire/img/S2-2.jpg", "3-1": "aide-memoire/img/S3-1.jpg", "3-2": "aide-memoire/img/S3-2.jpg", "4-1": "aide-memoire/img/S4-1.jpg", "4-2": "aide-memoire/img/S4-2.jpg", "5-1": "aide-memoire/img/S5-1.jpg", "5-2": "aide-memoire/img/S5-2.jpg", "6-1": "aide-memoire/img/S6-1.jpg", "6-2": "aide-memoire/img/S6-2.jpg"};                                    // pages en grand (visionneuse)
   var IMGM = {"1-1": "aide-memoire/img/S1-1-m.jpg", "1-2": "aide-memoire/img/S1-2-m.jpg", "2-1": "aide-memoire/img/S2-1-m.jpg", "2-2": "aide-memoire/img/S2-2-m.jpg", "3-1": "aide-memoire/img/S3-1-m.jpg", "3-2": "aide-memoire/img/S3-2-m.jpg", "4-1": "aide-memoire/img/S4-1-m.jpg", "4-2": "aide-memoire/img/S4-2-m.jpg", "5-1": "aide-memoire/img/S5-1-m.jpg", "5-2": "aide-memoire/img/S5-2-m.jpg", "6-1": "aide-memoire/img/S6-1-m.jpg", "6-2": "aide-memoire/img/S6-2-m.jpg"};                                  // vignettes (cartes et panneau)
-  var PRES = [{"n": 1, "pdf": "Diapos-S1-Python.pdf", "pages": 37, "mo": "7,2", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/img/S1-1.jpg"}, {"lib": "Plan", "page": 4, "src": "presentations/img/S1-2.jpg"}, {"lib": "Un exemple", "page": 16, "src": "presentations/img/S1-3.jpg"}]}, {"n": 2, "pdf": "Diapos-S2-NumPy.pdf", "pages": 40, "mo": "6,7", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/img/S2-1.jpg"}, {"lib": "Plan", "page": 5, "src": "presentations/img/S2-2.jpg"}, {"lib": "Un exemple", "page": 20, "src": "presentations/img/S2-3.jpg"}]}, {"n": 3, "pdf": "Diapos-S3-Pandas-nettoyer.pdf", "pages": 41, "mo": "8,8", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/img/S3-1.jpg"}, {"lib": "Plan", "page": 5, "src": "presentations/img/S3-2.jpg"}, {"lib": "Un exemple", "page": 24, "src": "presentations/img/S3-3.jpg"}]}, {"n": 4, "pdf": "Diapos-S4-Pandas-croiser.pdf", "pages": 40, "mo": "8,3", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/img/S4-1.jpg"}, {"lib": "Plan", "page": 5, "src": "presentations/img/S4-2.jpg"}, {"lib": "Un exemple", "page": 16, "src": "presentations/img/S4-3.jpg"}]}, {"n": 5, "pdf": "Diapos-S5-Voir.pdf", "pages": 40, "mo": "9,1", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/img/S5-1.jpg"}, {"lib": "Plan", "page": 5, "src": "presentations/img/S5-2.jpg"}, {"lib": "Un exemple", "page": 20, "src": "presentations/img/S5-3.jpg"}]}, {"n": 6, "pdf": "Diapos-S6-Conclure.pdf", "pages": 40, "mo": "9,1", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/img/S6-1.jpg"}, {"lib": "Plan", "page": 5, "src": "presentations/img/S6-2.jpg"}, {"lib": "Un exemple", "page": 20, "src": "presentations/img/S6-3.jpg"}]}];                                   // les six présentations en PDF : fichier, nombre de diapos, poids, trois diapos montrées
+  var PRES = [{"n": 1, "pdf": "Diapos-S1-Python.pdf", "pages": 37, "mo": "7,2", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S1/1.webp"}, {"lib": "Plan", "page": 4, "src": "presentations/diapos/S1/4.webp"}, {"lib": "Un exemple", "page": 16, "src": "presentations/diapos/S1/16.webp"}]}, {"n": 2, "pdf": "Diapos-S2-NumPy.pdf", "pages": 40, "mo": "6,7", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S2/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S2/5.webp"}, {"lib": "Un exemple", "page": 20, "src": "presentations/diapos/S2/20.webp"}]}, {"n": 3, "pdf": "Diapos-S3-Pandas-nettoyer.pdf", "pages": 41, "mo": "8,8", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S3/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S3/5.webp"}, {"lib": "Un exemple", "page": 24, "src": "presentations/diapos/S3/24.webp"}]}, {"n": 4, "pdf": "Diapos-S4-Pandas-croiser.pdf", "pages": 40, "mo": "8,3", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S4/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S4/5.webp"}, {"lib": "Un exemple", "page": 16, "src": "presentations/diapos/S4/16.webp"}]}, {"n": 5, "pdf": "Diapos-S5-Voir.pdf", "pages": 40, "mo": "9,1", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S5/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S5/5.webp"}, {"lib": "Un exemple", "page": 20, "src": "presentations/diapos/S5/20.webp"}]}, {"n": 6, "pdf": "Diapos-S6-Conclure.pdf", "pages": 40, "mo": "9,1", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S6/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S6/5.webp"}, {"lib": "Un exemple", "page": 20, "src": "presentations/diapos/S6/20.webp"}]}];                                   // les six présentations en PDF : fichier, nombre de diapos, poids, trois diapos montrées
   var CLE = "pfds-fait-v1";
   var fait = {};
   try { fait = JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) { fait = {}; }
@@ -1047,7 +1124,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     var outils = s.outils.split(" · ").map(function (o) { return "<li>" + o + "</li>"; }).join("");
     return '<div><p class="etiquette">Séance ' + s.n + "</p><h3>" + s.titre + '</h3><p class="resume">' + s.resume + "</p>" +
       '<ul class="puces">' + etapes + outils + "</ul>" +
-      '<dl class="faits"><div><dt>Partie 1</dt><dd>' + s.p1 + "</dd></div><div><dt>Mini‑projet</dt><dd>" + s.mp + "</dd></div><div><dt>Vous produisez</dt><dd class=\"mono\">" + s.produit + "</dd></div><div><dt>Diapos</dt><dd><a href=\"" + PRES_BASE + PRES[s.n - 1].pdf + "\" target=\"_blank\" rel=\"noopener\" data-pres=\"" + s.n + "\">" + PRES[s.n - 1].pages + " diapos · PDF ↗</a></dd></div></dl>" + miniFeuille(s.n) + "</div>" +
+      '<dl class="faits"><div><dt>Partie 1</dt><dd>' + s.p1 + "</dd></div><div><dt>Mini‑projet</dt><dd>" + s.mp + "</dd></div><div><dt>Vous produisez</dt><dd class=\"mono\">" + s.produit + "</dd></div><div><dt>Diapos</dt><dd><a href=\"#diapos-s" + s.n + "\" data-pres=\"" + s.n + "\">" + PRES[s.n - 1].pages + " diapos · feuilleter ›</a></dd></div></dl>" + miniFeuille(s.n) + "</div>" +
       '<div class="actions"><p class="demarrage-titre">Démarrer en trois gestes</p><ol class="gestes">' +
       '<li><div><b>Créer mon dépôt</b><span class="nb">Votre copie du TP. Nom : <code>nom-prenom-s0' + s.n + '</code> · Public</span></div><div class="btns"><a class="btn btn-primary" data-demarrer href="https://github.com/' + ORG + "/" + DEPOT + s.n + '/generate">Créer mon dépôt</a></div></li>' +
       '<li><div><b>Ouvrir le notebook</b><span class="nb">Dans Colab, puis Fichier ▸ Enregistrer une copie.</span></div><div class="btns deux"><a class="btn btn-ghost" href="' + p1(s.n) + '">Partie 1 · Colab</a><a class="btn btn-ghost" href="' + mpl(s.n) + '">Mini‑projet · Colab</a></div></li>' +
@@ -1068,7 +1145,7 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   function brancherPanneau() {
     var f = document.getElementById("btn-fait");
     if (f) f.addEventListener("click", function () { var n = etat.n; if (fait[n]) delete fait[n]; else fait[n] = 1; sauve(); render(); });
-    detail.querySelectorAll("[data-pres]").forEach(function (a) { a.addEventListener("click", function (ev) { if (MAQUETTE) { ev.preventDefault(); toast("Maquette : dans la version publiée, ce lien ouvre « " + PRES[Number(a.dataset.pres) - 1].pdf + " »."); } }); });
+    detail.querySelectorAll("[data-pres]").forEach(function (a) { a.addEventListener("click", function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return; ev.preventDefault(); ouvrirDiapos(Number(a.dataset.pres), 1); }); });
     detail.querySelectorAll("[data-memo]").forEach(function (b) { b.addEventListener("click", function () { ouvrirMemo(Number(b.dataset.memo), 0); }); });
     detail.querySelectorAll("[data-s]").forEach(function (b) { b.addEventListener("click", function () { choisirSeance(Number(b.dataset.s)); }); });
   }
@@ -1096,7 +1173,8 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   function majHash(h) { try { if (location.hash !== "#" + h) history.replaceState(null, "", "#" + h); } catch (e) { /* hash indisponible */ } }
   function depuisHash() {
     var m = /^#s([1-6])$/.exec(location.hash), t = /^#etape-(\d+)$/.exec(location.hash), v = /^#memo-s([1-6])$/.exec(location.hash);
-    var d = /^#demarrer-s([1-6])$/.exec(location.hash);
+    var d = /^#demarrer-s([1-6])$/.exec(location.hash), g = /^#diapos-s([1-6])(?:-(\d+))?$/.exec(location.hash);
+    if (g) { document.getElementById("presentations").scrollIntoView(); ouvrirDiapos(Number(g[1]), Number(g[2] || 1)); return true; }
     if (d) { etat = { mode: "seance", n: Number(d[1]), e: null }; render(); setTimeout(demarrer, 500); return true; }
     if (v) { ouvrirMemo(Number(v[1]), 0); return true; }
     if (m) { etat = { mode: "seance", n: Number(m[1]), e: null }; render(); return true; }
@@ -1207,14 +1285,104 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
     presImg.alt = "Séance " + n + ", " + v.lib.toLowerCase() + " (diapo " + v.page + " sur " + p.pages + ") : " + MEMO[n - 1].titre + ".";
     presListe.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-pressed", String(i + 1 === n)); });
     presVues.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === vue)); });
-    document.getElementById("pres-diapo").href = PRES_BASE + p.pdf + "#page=" + v.page;
-    document.getElementById("pres-ouvrir").href = PRES_BASE + p.pdf;
     var dl = document.getElementById("pres-dl"); dl.href = PRES_BASE + p.pdf; dl.setAttribute("download", p.pdf);
   }
-  ["pres-diapo", "pres-ouvrir", "pres-dl"].forEach(function (id) {
-    document.getElementById(id).addEventListener("click", function (ev) { if (MAQUETTE) { ev.preventDefault(); toast("Maquette : dans la version publiée, ce lien ouvre « " + PRES[presSel.n - 1].pdf + " »."); } });
+  ["pres-diapo", "pres-ouvrir"].forEach(function (id) {       // la diapo montrée, comme le bouton « Feuilleter », ouvre la visionneuse à cette diapo
+    document.getElementById(id).addEventListener("click", function () { ouvrirDiapos(presSel.n, PRES[presSel.n - 1].vues[presSel.vue].page); });
   });
+  document.getElementById("pres-dl").addEventListener("click", function (ev) { if (MAQUETTE) { ev.preventDefault(); toast("Maquette : dans la version publiée, ce bouton télécharge « " + PRES[presSel.n - 1].pdf + " »."); } });
   choisirPres(1, 0);
+  /* ---- visionneuse des diapos : chaque diapo est une image légère (WebP), la suivante est chargée d'avance ---- */
+  var dia = document.getElementById("dia"), diaScene = document.getElementById("dia-scene"), diaImg = document.getElementById("dia-img"), diaEtat = document.getElementById("dia-etat");
+  var diaCurseur = document.getElementById("dia-curseur"), diaAller = document.getElementById("dia-aller"), diaSeances = document.getElementById("dia-seances"), diaReperes = document.getElementById("dia-reperes");
+  var diaEt = { n: 1, page: 1, total: 1, jeton: 0 }, diaGris = null, diaTextes = null, diaPre = [];
+  function diapoSrc(n, page) { return PRES_BASE + "diapos/S" + n + "/" + page + ".webp"; }
+  function chargerTextes() {                                  // le texte de chaque diapo décrit l'image aux lecteurs d'écran ; sans lui, tout marche
+    if (!diaTextes) diaTextes = fetch(PRES_BASE + "diapos/textes.json").then(function (r) { return r.json(); }).catch(function () { return {}; });
+    return diaTextes;
+  }
+  function erreurDia() {
+    clearTimeout(diaGris); diaScene.classList.remove("charge");
+    diaEtat.hidden = false;
+    diaEtat.innerHTML = "<span>La diapo n'a pas pu s'afficher (connexion ?).</span><a href=\"" + PRES_BASE + PRES[diaEt.n - 1].pdf + "\" target=\"_blank\" rel=\"noopener\">Ouvrir le PDF dans un onglet</a>";
+  }
+  function afficherDiapo() {
+    var n = diaEt.n, page = diaEt.page, jeton = ++diaEt.jeton, src = diapoSrc(n, page), im = new Image();
+    if (!diaImg.getAttribute("src")) { diaEtat.hidden = false; diaEtat.innerHTML = "<i></i><span>Chargement de la diapo…</span>"; }
+    clearTimeout(diaGris); diaGris = setTimeout(function () { diaScene.classList.add("charge"); }, 140);      // grisée seulement si l'image tarde
+    function montrer() {
+      if (jeton !== diaEt.jeton) return;
+      clearTimeout(diaGris); diaScene.classList.remove("charge"); diaEtat.hidden = true;
+      diaImg.src = src;
+      chargerTextes().then(function (t) {
+        if (jeton !== diaEt.jeton) return;
+        diaImg.alt = "Séance " + n + ", diapo " + page + " sur " + diaEt.total + (t[n] && t[n][page - 1] ? " : " + t[n][page - 1] : "");
+      });
+      diaPre = [page + 1, page + 2, page - 1].filter(function (q) { return q >= 1 && q <= diaEt.total; }).map(function (q) { var i = new Image(); i.src = diapoSrc(n, q); return i; });
+    }
+    im.onload = function () { if (im.decode) im.decode().then(montrer, montrer); else montrer(); };
+    im.onerror = function () { if (jeton === diaEt.jeton) erreurDia(); };
+    im.src = src;
+  }
+  function montrerDiapo(n, page) {
+    var p = PRES[n - 1];
+    page = Math.max(1, Math.min(p.pages, Math.round(page) || 1));
+    if (n !== diaEt.n || !dia.open) { diaImg.removeAttribute("src"); diaImg.alt = ""; }          // une autre séance : on repart d'une diapo vide plutôt que de montrer l'ancienne
+    diaEt = { n: n, page: page, total: p.pages, jeton: diaEt.jeton };
+    document.getElementById("dia-etiq").textContent = "Présentation · séance " + n + " sur 6";
+    document.getElementById("dia-titre").textContent = MEMO[n - 1].titre;
+    diaCurseur.max = String(p.pages); diaCurseur.value = String(page); diaCurseur.style.setProperty("--p", ((page - 1) / Math.max(1, p.pages - 1) * 100) + "%");
+    diaCurseur.setAttribute("aria-valuetext", "Diapo " + page + " sur " + p.pages);
+    diaAller.max = String(p.pages); diaAller.value = String(page);
+    document.getElementById("dia-total").textContent = String(p.pages);
+    document.getElementById("dia-prec").setAttribute("aria-disabled", String(page <= 1));
+    document.getElementById("dia-suiv").setAttribute("aria-disabled", String(page >= p.pages));
+    diaSeances.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-current", String(i + 1 === n)); });
+    diaReperes.innerHTML = "";
+    p.vues.forEach(function (v) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = v.lib; b.title = "Diapo " + v.page; b.setAttribute("aria-pressed", String(v.page === page));
+      b.addEventListener("click", function () { montrerDiapo(diaEt.n, v.page); });
+      diaReperes.appendChild(b);
+    });
+    var dl = document.getElementById("dia-dl"); dl.href = PRES_BASE + p.pdf; dl.setAttribute("download", p.pdf);
+    var k = p.vues.map(function (v) { return v.page; }).indexOf(page);
+    choisirPres(n, k >= 0 ? k : presSel.vue);                  // la section derrière suit la visionneuse
+    majHash("diapos-s" + n + "-" + page);
+    afficherDiapo();
+  }
+  function ouvrirDiapos(n, page) { montrerDiapo(n, page || 1); if (!dia.open) dia.showModal(); }
+  function allerDiapo(delta) { if (dia.open) montrerDiapo(diaEt.n, diaEt.page + delta); }
+  PRES.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.style.setProperty("--teinte", TEINTES[i]); b.innerHTML = "<i></i>S" + p.n;
+    b.setAttribute("aria-label", "Séance " + p.n + " : " + MEMO[i].titre);
+    b.addEventListener("click", function () { montrerDiapo(p.n, 1); });
+    diaSeances.appendChild(b);
+  });
+  document.getElementById("dia-prec").addEventListener("click", function () { allerDiapo(-1); });
+  document.getElementById("dia-suiv").addEventListener("click", function () { allerDiapo(1); });
+  diaCurseur.addEventListener("input", function () { montrerDiapo(diaEt.n, Number(diaCurseur.value)); });
+  diaAller.addEventListener("change", function () { montrerDiapo(diaEt.n, Number(diaAller.value)); });
+  diaAller.addEventListener("focus", function () { diaAller.select(); });
+  document.getElementById("dia-dl").addEventListener("click", function (ev) { if (MAQUETTE) { ev.preventDefault(); toast("Maquette : dans la version publiée, ce bouton télécharge « " + PRES[diaEt.n - 1].pdf + " »."); } });
+  document.getElementById("dia-fermer").addEventListener("click", function () { dia.close(); });
+  dia.addEventListener("click", function (ev) { if (ev.target === dia) dia.close(); });
+  dia.addEventListener("close", function () { diaEt.jeton++; clearTimeout(diaGris); majHash("presentations"); });
+  dia.addEventListener("keydown", function (ev) {
+    if (ev.target.tagName === "INPUT" || ev.altKey || ev.ctrlKey || ev.metaKey) return;      // le curseur et le champ du numéro gardent leurs touches
+    var d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[ev.key];
+    if (d) { ev.preventDefault(); allerDiapo(d); }
+    else if (ev.key === "Home") { ev.preventDefault(); montrerDiapo(diaEt.n, 1); }
+    else if (ev.key === "End") { ev.preventDefault(); montrerDiapo(diaEt.n, diaEt.total); }
+  });
+  var toucheX = null, toucheY = null;                           // au doigt : glisser vers la gauche = diapo suivante
+  diaScene.addEventListener("pointerdown", function (ev) { if (ev.pointerType === "touch" || ev.pointerType === "pen") { toucheX = ev.clientX; toucheY = ev.clientY; } });
+  diaScene.addEventListener("pointerup", function (ev) {
+    if (toucheX === null) return;
+    var dx = ev.clientX - toucheX, dy = ev.clientY - toucheY; toucheX = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 2 * Math.abs(dy)) allerDiapo(dx < 0 ? 1 : -1);
+  });
+  diaScene.addEventListener("pointercancel", function () { toucheX = null; });
   var chips = document.getElementById("vis-seances");
   MEMO.forEach(function (m, i) {
     var b = document.createElement("button");

@@ -10,7 +10,7 @@ Page d'accueil du module (Master IA‑GI · FPK / USMS) : la chaîne de la donn�
 |---|---|
 | `index.html` | la page (HTML, CSS et JavaScript, sans outil de construction) |
 | `presentations/Diapos-S1…S6.pdf` | les six présentations du cours en PDF (une quarantaine de diapos chacune) |
-| `presentations/img/` | trois diapos de chaque présentation (titre, plan, exemple), pour la page |
+| `presentations/diapos/` | chaque diapo des six PDF en image WebP (1600 px), pour la visionneuse de la page, et `textes.json` (le début du texte de chaque diapo, pour les lecteurs d'écran) |
 | `aide-memoire/Guide-S1…S6.pdf` | les six aide‑mémoire, deux pages A4 paysage chacun |
 | `aide-memoire/img/` | leurs pages en images, pour la visionneuse de la page |
 | `assets/` | portrait, image de partage |
