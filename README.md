@@ -13,6 +13,7 @@ Page d'accueil du module (Master IA‑GI · FPK / USMS) : la chaîne de la donn�
 | `presentations/diapos/` | chaque diapo des six PDF en image WebP (1600 px), pour la visionneuse de la page, et `textes.json` (le début du texte de chaque diapo, pour les lecteurs d'écran) |
 | `seance-1-rappels-python/` … `seance-6-analyser-conclure/` | une page HTML statique par séance (programme, notions, plan des diapos avec un lien vers chacune, démarrage) |
 | `sitemap.xml`, `404.html`, `favicon.ico` | plan du site pour les moteurs de recherche, page d'erreur, icône |
+| `google….html` | fichier de vérification de propriété du site pour Google Search Console (à laisser en ligne) |
 | `assets/site.css`, `assets/fonts/` | la feuille de styles partagée par les pages de séance ; les polices du site (SIL Open Font License 1.1, voir `assets/fonts/LICENSES.txt`) |
 | `assets/partage/` | les six cartes de partage (1200 × 630) des pages de séance |
 | `aide-memoire/Guide-S1…S6.pdf` | les six aide‑mémoire, deux pages A4 paysage chacun |
