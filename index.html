@@ -470,6 +470,8 @@ dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
 .dia-scene.charge img { opacity: 0.45; }
 .dia-etat { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; color: #3A4A55; font-size: 0.95rem; background: #FFFFFF; }
 .dia-etat a { color: #007688; font-weight: 600; }
+.dia-etat button { padding: 8px 20px; border: 0; border-radius: 999px; background: #007688; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer; }
+.dia-etat button:hover { filter: brightness(1.12); }
 .dia-etat i { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #D3EDF1; border-top-color: #007688; animation: dia-tour .8s linear infinite; }
 @keyframes dia-tour { to { transform: rotate(360deg); } }
 .dia-fleche { flex: none; display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--hero-line); background: var(--hero-soft); color: var(--hero-fg); cursor: pointer; transition: background .15s ease, transform .15s ease, opacity .15s ease; }
@@ -1280,6 +1282,12 @@ dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
     if (presImg.getAttribute("src") !== v.src) {
       presImg.classList.add("change");
       presImg.onload = function () { presImg.classList.remove("change"); };
+      var essai = 0;                                          // un raté passager du réseau : deux nouveaux essais espacés
+      presImg.onerror = function () {
+        if (essai >= 2 || presSel.n !== n || presSel.vue !== vue) { presImg.classList.remove("change"); return; }
+        essai++;
+        setTimeout(function () { if (presSel.n === n && presSel.vue === vue) presImg.src = v.src + "?r=" + essai; }, essai === 1 ? 600 : 1500);
+      };
       presImg.src = v.src;
     }
     presImg.alt = "Séance " + n + ", " + v.lib.toLowerCase() + " (diapo " + v.page + " sur " + p.pages + ") : " + MEMO[n - 1].titre + ".";
@@ -1301,28 +1309,41 @@ dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
     if (!diaTextes) diaTextes = fetch(PRES_BASE + "diapos/textes.json").then(function (r) { return r.json(); }).catch(function () { return {}; });
     return diaTextes;
   }
-  function erreurDia() {
+  function chargerImage(src, ok, ko, annule) {                // une image, avec deux nouveaux essais espacés : un raté passager du réseau (erreur 503, coupure brève) passe inaperçu
+    var delais = [600, 1500];
+    (function essai(k) {
+      var im = new Image(), url = k ? src + "?r=" + k : src;
+      im.onload = function () { ok(im, url); };
+      im.onerror = function () {
+        if (annule && annule()) return;
+        if (k < delais.length) setTimeout(function () { if (!(annule && annule())) essai(k + 1); }, delais[k]); else ko();
+      };
+      im.src = url;
+    })(0);
+  }
+  function erreurDia() {                                      // après trois essais : un message, un bouton pour réessayer, le PDF en secours
     clearTimeout(diaGris); diaScene.classList.remove("charge");
     diaEtat.hidden = false;
-    diaEtat.innerHTML = "<span>La diapo n'a pas pu s'afficher (connexion ?).</span><a href=\"" + PRES_BASE + PRES[diaEt.n - 1].pdf + "\" target=\"_blank\" rel=\"noopener\">Ouvrir le PDF dans un onglet</a>";
+    diaEtat.innerHTML = "<span>La diapo n'a pas pu s'afficher (connexion ?).</span><button type=\"button\" data-reessayer>Réessayer</button><a href=\"" + PRES_BASE + PRES[diaEt.n - 1].pdf + "\" target=\"_blank\" rel=\"noopener\">Ouvrir le PDF dans un onglet</a>";
   }
   function afficherDiapo() {
-    var n = diaEt.n, page = diaEt.page, jeton = ++diaEt.jeton, src = diapoSrc(n, page), im = new Image();
-    if (!diaImg.getAttribute("src")) { diaEtat.hidden = false; diaEtat.innerHTML = "<i></i><span>Chargement de la diapo…</span>"; }
+    var n = diaEt.n, page = diaEt.page, jeton = ++diaEt.jeton, src = diapoSrc(n, page);
+    if (!diaImg.getAttribute("src")) { diaEtat.hidden = false; diaEtat.innerHTML = "<i></i><span>Chargement de la diapo…</span>"; } else { diaEtat.hidden = true; }
     clearTimeout(diaGris); diaGris = setTimeout(function () { diaScene.classList.add("charge"); }, 140);      // grisée seulement si l'image tarde
-    function montrer() {
+    function montrer(url) {
       if (jeton !== diaEt.jeton) return;
       clearTimeout(diaGris); diaScene.classList.remove("charge"); diaEtat.hidden = true;
-      diaImg.src = src;
+      diaImg.src = url;
       chargerTextes().then(function (t) {
         if (jeton !== diaEt.jeton) return;
         diaImg.alt = "Séance " + n + ", diapo " + page + " sur " + diaEt.total + (t[n] && t[n][page - 1] ? " : " + t[n][page - 1] : "");
       });
       diaPre = [page + 1, page + 2, page - 1].filter(function (q) { return q >= 1 && q <= diaEt.total; }).map(function (q) { var i = new Image(); i.src = diapoSrc(n, q); return i; });
     }
-    im.onload = function () { if (im.decode) im.decode().then(montrer, montrer); else montrer(); };
-    im.onerror = function () { if (jeton === diaEt.jeton) erreurDia(); };
-    im.src = src;
+    chargerImage(src, function (im, url) {
+      var suite = function () { montrer(url); };
+      if (im.decode) im.decode().then(suite, suite); else suite();
+    }, function () { if (jeton === diaEt.jeton) erreurDia(); }, function () { return jeton !== diaEt.jeton; });
   }
   function montrerDiapo(n, page) {
     var p = PRES[n - 1];
@@ -1365,6 +1386,7 @@ dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
   diaAller.addEventListener("change", function () { montrerDiapo(diaEt.n, Number(diaAller.value)); });
   diaAller.addEventListener("focus", function () { diaAller.select(); });
   document.getElementById("dia-dl").addEventListener("click", function (ev) { if (MAQUETTE) { ev.preventDefault(); toast("Maquette : dans la version publiée, ce bouton télécharge « " + PRES[diaEt.n - 1].pdf + " »."); } });
+  diaEtat.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-reessayer]")) afficherDiapo(); });
   document.getElementById("dia-fermer").addEventListener("click", function () { dia.close(); });
   dia.addEventListener("click", function (ev) { if (ev.target === dia) dia.close(); });
   dia.addEventListener("close", function () { diaEt.jeton++; clearTimeout(diaGris); majHash("presentations"); });
