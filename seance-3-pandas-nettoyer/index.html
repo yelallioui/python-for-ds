@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pandas : charger, inspecter et nettoyer · Séance 3</title>
+<meta name="description" content="Pandas en français : charger un CSV, inspecter un DataFrame, valeurs manquantes, types, journal de nettoyage. 26 exercices et un mini-projet sur le Titanic.">
+<meta name="author" content="Youssouf EL ALLIOUI">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#04141D">
+<link rel="canonical" href="https://yelallioui.github.io/python-for-ds/seance-3-pandas-nettoyer/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Python pour les sciences de données">
+<meta property="og:title" content="Séance 3 : Pandas : charger et nettoyer">
+<meta property="og:description" content="Pandas en français : charger un CSV, inspecter un DataFrame, valeurs manquantes, types, journal de nettoyage. 26 exercices et un mini-projet sur le Titanic.">
+<meta property="og:url" content="https://yelallioui.github.io/python-for-ds/seance-3-pandas-nettoyer/">
+<meta property="og:image" content="https://yelallioui.github.io/python-for-ds/assets/partage/seance-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Séance 3 : Pandas : charger et nettoyer, première diapo de la présentation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/seance-3-pandas-nettoyer/#cours", "name": "Séance 3 : Pandas : charger et nettoyer", "description": "Pandas en français : charger un CSV, inspecter un DataFrame, valeurs manquantes, types, journal de nettoyage. 26 exercices et un mini-projet sur le Titanic.", "url": "https://yelallioui.github.io/python-for-ds/seance-3-pandas-nettoyer/", "inLanguage": "fr", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "educationalLevel": "Master", "teaches": "read_csv, DataFrame, valeurs manquantes, types de colonnes, journal de nettoyage", "timeRequired": "PT2H45M", "isPartOf": {"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/#cours", "name": "Python pour les sciences de données", "url": "https://yelallioui.github.io/python-for-ds/"}, "provider": {"@type": "Person", "name": "Youssouf EL ALLIOUI", "url": "https://yelallioui.github.io/"}, "version": "1.0", "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://yelallioui.github.io/python-for-ds/"}, {"@type": "ListItem", "position": 2, "name": "Les six séances", "item": "https://yelallioui.github.io/python-for-ds/#acces"}, {"@type": "ListItem", "position": 3, "name": "Séance 3", "item": "https://yelallioui.github.io/python-for-ds/seance-3-pandas-nettoyer/"}]}]}</script>
+<style>
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+.sauter { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.sauter:focus { top: 8px; }
+.sp-tete { position: relative; overflow: hidden; background:
+    radial-gradient(circle at 82% 18%, var(--hero-glow) 0, transparent 42%),
+    repeating-radial-gradient(circle at 82% 18%, transparent 0 58px, var(--hero-ring) 59px 60px),
+    var(--hero-bg); }
+.sp-tete .band { padding-block: 40px 56px; position: relative; }
+.fil { margin: 0 0 28px; font-size: 0.86rem; color: var(--hero-mute); }
+.fil ol { display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; margin: 0; padding: 0; }
+.fil li + li::before { content: "›"; margin-right: 8px; opacity: 0.7; }
+.fil a { text-underline-offset: 3px; }
+.sp-tete h1 { font-size: clamp(2.1rem, 5.2vw, 3.7rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; max-width: 22ch; }
+.sp-tete .sub { color: var(--hero-mute); font-size: 1.15rem; max-width: 62ch; margin: 20px 0 0; }
+.sp-tete .puces { margin-top: 22px; }
+.sp-tete .cta { margin-top: 26px; }
+.sp-section { padding-block: 64px; }
+.sp-section + .sp-section { border-top: 1px solid var(--line); }
+.sp-section.alt { background: var(--surface-2); }
+.sp-section h2 { margin-bottom: 6px; }
+.sp-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 56px; margin-top: 28px; align-items: start; }
+.sp-grille h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 12px; }
+.sp-notions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.sp-notions li { font-family: var(--font-mono); font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
+.sp-etapes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.sp-etapes li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+.sp-etapes b { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+.sp-etapes span { color: var(--ink-2); font-size: 0.95rem; }
+.sp-etapes strong { color: var(--ink); font-weight: 600; }
+.sp-parties { display: grid; gap: 16px; }
+.sp-carte { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.sp-carte h3 { margin-bottom: 4px; }
+.sp-carte p { margin: 0 0 14px; color: var(--ink-2); font-size: 0.95rem; }
+.sp-carte .btn { min-height: 42px; padding: 8px 18px; font-size: 0.9rem; }
+.sp-produit { margin: 0; padding: 16px 18px; border-radius: 12px; background: var(--accent-soft); font-size: 0.93rem; }
+.sp-produit code { display: block; margin-top: 4px; font-size: 0.9rem; overflow-wrap: anywhere; }
+.sp-vues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 28px 0 8px; padding: 0; list-style: none; }
+.sp-vue { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); transition: transform .15s ease, box-shadow .15s ease; }
+.sp-vue:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -22px var(--ink); }
+.sp-vue img { display: block; width: 100%; height: auto; background: #FFFFFF; }
+.sp-vue span { display: block; padding: 10px 14px; font-size: 0.86rem; color: var(--ink-2); }
+.sp-vue b { color: var(--ink); font-weight: 600; }
+.sp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.sp-plan { margin: 22px 0 0; padding: 0; list-style: none; columns: 2 380px; column-gap: 40px; }
+.sp-plan li { break-inside: avoid; }
+.sp-plan a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 10px; padding: 9px 10px; border-radius: 10px; text-decoration: none; font-size: 0.95rem; line-height: 1.4; }
+.sp-plan a:hover { background: var(--accent-soft); }
+.sp-plan .n { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); padding-top: 2px; }
+.sp-memo { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px 48px; align-items: center; margin-top: 26px; }
+.sp-memo a.img { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #FFFFFF; box-shadow: 0 18px 34px -24px var(--ink); }
+.sp-memo img { display: block; width: 100%; height: auto; }
+.sp-memo p { margin: 0 0 14px; color: var(--ink-2); max-width: 56ch; }
+.sp-etapes3 { margin-top: 28px; }
+.sp-voisines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.sp-voisine { display: block; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-decoration: none; }
+.sp-voisine:hover { background: var(--accent-soft); }
+.sp-voisine small { display: block; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.sp-voisine strong { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -0.01em; }
+.sp-voisine.suivante { text-align: right; grid-column: 2; }
+.sp-voisine.precedente { grid-column: 1; }
+@media (max-width: 860px) {
+  .sp-grille, .sp-memo { grid-template-columns: minmax(0, 1fr); }
+  .sp-vues { grid-template-columns: minmax(0, 1fr); }
+  .sp-section { padding-block: 48px; }
+  .sp-voisines { grid-template-columns: minmax(0, 1fr); }
+  .sp-voisine.suivante, .sp-voisine.precedente { grid-column: auto; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-vue { transition: none; } .sp-vue:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a class="sauter" href="#contenu">Aller au contenu</a>
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="marque" href="../" aria-label="Python pour les sciences de données, page d'accueil">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3" fill="currentColor"/><circle cx="16" cy="16" r="8.5"/><path d="M16 16 L27 7"/><path d="M5.2 22.5a12.5 12.5 0 0 1 0-13" opacity=".5"/></svg>
+      python‑for‑ds
+    </a>
+    <ul>
+      <li><a href="../#chaine">La chaîne</a></li>
+      <li><a href="../#presentations">Présentations</a></li>
+      <li><a href="../#memo">Aide‑mémoire</a></li>
+      <li><a href="../#acces">Accès rapide</a></li>
+      <li><a href="../#demarrer">Démarrer</a></li>
+      <li><a href="../#auteur">Auteur</a></li>
+      <li class="cta-nav"><a href="../#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="dark sp-tete">
+  <div class="wrap band">
+    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../#acces">Les six séances</a></li><li aria-current="page">Séance 3</li></ol></nav>
+    <p class="eyebrow">Séance 3 sur 6 · Python pour les sciences de données</p>
+    <h1>Pandas : charger et nettoyer</h1>
+    <p class="sub">Charger, inspecter, décider quoi faire des valeurs manquantes, typer les colonnes, et tenir un journal de chaque décision.</p>
+    <ul class="puces"><li>Pandas</li><li class="etp">Étape 2 · Données</li><li class="etp">Étape 3 · Compréhension</li><li class="etp">Étape 4 · Nettoyage</li><li>2 h 45 de travail pratique</li></ul>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/yelallioui/python-for-ds-s03/generate">Créer mon dépôt</a>
+      <a class="btn btn-ghost" href="../#diapos-s3">Feuilleter les 41 diapos</a>
+      <a class="btn btn-ghost" href="../#memo-s3">Aide‑mémoire</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="sp-section" aria-labelledby="programme">
+    <div class="wrap">
+      <p class="eyebrow">Programme</p>
+      <h2 id="programme">Ce que vous apprenez</h2>
+      <div class="sp-grille">
+        <div>
+          <h3>Notions travaillées</h3>
+          <ul class="sp-notions"><li>read_csv</li><li>DataFrame</li><li>valeurs manquantes</li><li>types de colonnes</li><li>journal de nettoyage</li></ul>
+          <h3>Les étapes de la chaîne de la donnée</h3>
+          <ul class="sp-etapes"><li><b>2</b><span><strong>Données</strong> · Obtenir les fichiers et les lire en Python.</span></li><li><b>3</b><span><strong>Compréhension</strong> · Décrire, inspecter, repérer ce qui manque.</span></li><li><b>4</b><span><strong>Nettoyage</strong> · Corriger, décider quoi faire des trous.</span></li></ul>
+        </div>
+        <div class="sp-parties">
+          <div class="sp-carte">
+            <h3>Partie 1 · Pratiquer</h3>
+            <p>26 exercices, environ 2 h. Dans Colab, sans rien installer.</p>
+            <a class="btn btn-ghost" href="https://colab.research.google.com/github/yelallioui/python-for-ds-s03/blob/main/tp-seance-03.ipynb">Ouvrir dans Colab ↗</a>
+          </div>
+          <div class="sp-carte">
+            <h3>Mini‑projet Titanic</h3>
+            <p>Auditer, nettoyer en décidant, 45 min.</p>
+            <a class="btn btn-ghost" href="https://colab.research.google.com/github/yelallioui/python-for-ds-s03/blob/main/mini-projet-03/mini-projet-03.ipynb">Ouvrir dans Colab ↗</a>
+          </div>
+          <p class="sp-produit">Vous produisez <code>s3_titanic_propre.csv · s3_journal.csv</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section alt" aria-labelledby="diapos">
+    <div class="wrap">
+      <p class="eyebrow">Présentation</p>
+      <h2 id="diapos">Les 41 diapos de la séance</h2>
+      <p class="lede">Le numéro de chaque diapo est celui que citent les notebooks (« Diapos 8 à 15 »). Cliquez sur un titre : la diapo s'ouvre dans la visionneuse du site, avec flèches précédent et suivant.</p>
+      <ul class="sp-vues"><li><a class="sp-vue" href="../#diapos-s3-1"><img src="../presentations/diapos/S3/1.webp" width="1600" height="901" loading="lazy" alt="Séance 3, diapo 1 sur 41 : Pandas : charger et nettoyer"><span><b>Titre</b> · diapo 1</span></a></li><li><a class="sp-vue" href="../#diapos-s3-5"><img src="../presentations/diapos/S3/5.webp" width="1600" height="901" loading="lazy" alt="Séance 3, diapo 5 sur 41 : La séance suit six étapes, puis le notebook"><span><b>Plan</b> · diapo 5</span></a></li><li><a class="sp-vue" href="../#diapos-s3-24"><img src="../presentations/diapos/S3/24.webp" width="1600" height="901" loading="lazy" alt="Séance 3, diapo 24 sur 41 : Une carte des trous montre où ils se concentrent : Cabin à 77 %, Age à 20 %"><span><b>Un exemple</b> · diapo 24</span></a></li></ul>
+      <div class="sp-actions">
+        <a class="btn btn-primary" href="../#diapos-s3">Feuilleter la présentation</a>
+        <a class="btn btn-ghost" href="../presentations/Diapos-S3-Pandas-nettoyer.pdf" download>Télécharger le PDF (8,8 Mo)</a>
+      </div>
+      <ol class="sp-plan"><li><a href="../#diapos-s3-1"><span class="n">1</span><span>Pandas : charger et nettoyer</span></a></li><li><a href="../#diapos-s3-2"><span class="n">2</span><span>NumPy butait sur trois murs : un type unique, le NaN qui contamine, aucun nom de colonne</span></a></li><li><a href="../#diapos-s3-3"><span class="n">3</span><span>Nous sommes à la séance 3 sur 6 : Pandas, charger et nettoyer</span></a></li><li><a href="../#diapos-s3-4"><span class="n">4</span><span>Pandas lit, inspecte, sélectionne et nettoie des tableaux ; il ne dessine ni ne teste</span></a></li><li><a href="../#diapos-s3-5"><span class="n">5</span><span>La séance suit six étapes, puis le notebook</span></a></li><li><a href="../#diapos-s3-6"><span class="n">6</span><span>Sur 891 passagers, 177 n&#x27;ont pas d&#x27;âge : faut-il les supprimer ou inventer leur âge ?</span></a></li><li><a href="../#diapos-s3-7"><span class="n">7</span><span>Introduction à Pandas : la bibliothèque des tableaux étiquetés, écrite en Python et C</span></a></li><li><a href="../#diapos-s3-8"><span class="n">8</span><span>Introduction à Pandas : une Series est une colonne, un DataFrame un tableau de Series</span></a></li><li><a href="../#diapos-s3-9"><span class="n">9</span><span>Pandas additionne par étiquette, pas par position : sans vis-à-vis, le résultat est NaN</span></a></li><li><a href="../#diapos-s3-10"><span class="n">10</span><span>Bien démarrer avec Pandas : installer, importer sous l&#x27;alias pd, vérifier la version</span></a></li><li><a href="../#diapos-s3-11"><span class="n">11</span><span>Sept portes d&#x27;entrée créent une Series ou un DataFrame : le bilan avant le détail</span></a></li><li><a href="../#diapos-s3-12"><span class="n">12</span><span>read_csv lit un fichier texte en DataFrame ; un paramètre répare chaque fichier abîmé</span></a></li><li><a href="../#diapos-s3-13"><span class="n">13</span><span>head, tail, shape, columns et index : cinq gestes pour regarder un DataFrame</span></a></li><li><a href="../#diapos-s3-14"><span class="n">14</span><span>info compte les valeurs présentes colonne par colonne : 891 moins 177 donne 714 âges</span></a></li><li><a href="../#diapos-s3-15"><span class="n">15</span><span>describe résume les colonnes numériques et passe sous silence le texte</span></a></li><li><a href="../#diapos-s3-16"><span class="n">16</span><span>Des crochets simples donnent une Series, des crochets doubles un DataFrame</span></a></li><li><a href="../#diapos-s3-17"><span class="n">17</span><span>loc choisit par étiquette, iloc par position : ici, la même case</span></a></li><li><a href="../#diapos-s3-18"><span class="n">18</span><span>Une tranche loc inclut sa borne de fin, une tranche iloc l&#x27;exclut</span></a></li><li><a href="../#diapos-s3-19"><span class="n">19</span><span>Une condition produit un masque de vrai et faux, df[masque] garde les lignes vraies</span></a></li><li><a href="../#diapos-s3-20"><span class="n">20</span><span>Combiner des masques : et, ou, non, avec une parenthèse autour de chaque condition</span></a></li><li><a href="../#diapos-s3-21"><span class="n">21</span><span>À vous : quelle part des passagers de moins de 12 ans a survécu ?</span></a></li><li><a href="../#diapos-s3-22"><span class="n">22</span><span>Six gestes, toujours dans le même ordre, diagnostiquent n&#x27;importe quel jeu inconnu</span></a></li><li><a href="../#diapos-s3-23"><span class="n">23</span><span>isna marque chaque trou, sum les compte : 177 âges, 687 cabines, 2 ports</span></a></li><li><a href="../#diapos-s3-24"><span class="n">24</span><span>Une carte des trous montre où ils se concentrent : Cabin à 77 %, Age à 20 %</span></a></li><li><a href="../#diapos-s3-25"><span class="n">25</span><span>duplicated repère les lignes en double, drop_duplicates les retire ; le Titanic en a zéro</span></a></li><li><a href="../#diapos-s3-26"><span class="n">26</span><span>Sept situations de nettoyage, une fonction pour chacune : le bilan avant le détail</span></a></li><li><a href="../#diapos-s3-27"><span class="n">27</span><span>Avant de supprimer, on annonce le coût : dropna() fait tomber 891 lignes à 183</span></a></li><li><a href="../#diapos-s3-28"><span class="n">28</span><span>fillna remplace les trous ; la médiane fait un pic sur 28 ans, et l&#x27;on doit le savoir</span></a></li><li><a href="../#diapos-s3-29"><span class="n">29</span><span>Une colonne Age_estime marque chaque âge inventé, avant de remplir</span></a></li><li><a href="../#diapos-s3-30"><span class="n">30</span><span>value_counts révèle les libellés incohérents, .str et replace les uniformisent</span></a></li><li><a href="../#diapos-s3-31"><span class="n">31</span><span>astype change le type ; category range chaque libellé une fois, et int refuse les NaN</span></a></li><li><a href="../#diapos-s3-32"><span class="n">32</span><span>Une colonne se crée par un calcul, se renomme, se trie</span></a></li><li><a href="../#diapos-s3-33"><span class="n">33</span><span>Les âges manquent surtout en troisième classe : les trous ne tombent pas au hasard</span></a></li><li><a href="../#diapos-s3-34"><span class="n">34</span><span>Selon le nettoyage, la survie en troisième classe passe de 24 % à 50 %</span></a></li><li><a href="../#diapos-s3-35"><span class="n">35</span><span>Une colonne vide à 77 % ne se remplit pas : on garde l&#x27;information « a une cabine »</span></a></li><li><a href="../#diapos-s3-36"><span class="n">36</span><span>Un journal de nettoyage note chaque décision, sa raison et son coût</span></a></li><li><a href="../#diapos-s3-37"><span class="n">37</span><span>La boucle de la séance 1 tient maintenant en une ligne</span></a></li><li><a href="../#diapos-s3-38"><span class="n">38</span><span>Charger et regarder, sélectionner, puis nettoyer en décidant et en justifiant</span></a></li><li><a href="../#diapos-s3-39"><span class="n">39</span><span>Le notebook a deux parties : pratiquer chaque notion, puis nettoyer le Titanic en décidant</span></a></li><li><a href="../#diapos-s3-40"><span class="n">40</span><span>Prochaine séance : regrouper, croiser et dater avec Pandas</span></a></li><li><a href="../#diapos-s3-41"><span class="n">41</span><span>Comment compter les passagers par classe et par port en une seule opération ?</span></a></li></ol>
+    </div>
+  </section>
+
+  <section class="sp-section" aria-labelledby="memo">
+    <div class="wrap">
+      <p class="eyebrow">Aide‑mémoire</p>
+      <h2 id="memo">Une feuille A4 pour la séance</h2>
+      <div class="sp-memo">
+        <a class="img" href="../#memo-s3"><img src="../aide-memoire/img/S3-1-m.jpg" width="760" height="538" loading="lazy" alt="Aide-mémoire de la séance 3, recto : Pandas : charger et nettoyer."></a>
+        <div>
+          <p>Deux pages A4 en paysage : le <strong>recto</strong> pour comprendre, le <strong>verso</strong> pour utiliser. À imprimer en recto‑verso, retournement sur le bord court.</p>
+          <div class="sp-actions">
+            <a class="btn btn-ghost" href="../#memo-s3">Lire en grand</a>
+            <a class="btn btn-ghost" href="../aide-memoire/Guide-S3-Pandas-nettoyer.pdf" download>Télécharger le PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section alt" aria-labelledby="demarrer">
+    <div class="wrap">
+      <p class="eyebrow">Pour démarrer</p>
+      <h2 id="demarrer">Trois gestes pour cette séance</h2>
+      <ol class="etapes sp-etapes3">
+        <li>
+          <h3>Créer votre dépôt</h3>
+          <p>Cliquez sur <a href="https://github.com/yelallioui/python-for-ds-s03/generate"><strong>Créer mon dépôt</strong></a>, puis <strong>Create a new repository</strong>.</p>
+          <p>Nom : <code>nom-prenom-s03</code>, en minuscules, sans accent. Visibilité : <strong>Public</strong>, pour que Colab le retrouve. Aucune donnée personnelle : pas de CNE, pas de mot de passe.</p>
+        </li>
+        <li>
+          <h3>Ouvrir dans Colab</h3>
+          <p>Dans Colab : <strong>Fichier ▸ Ouvrir le notebook ▸ onglet GitHub</strong>, puis votre dépôt.</p>
+          <p>Exécutez d'abord la cellule <strong>Étape 0</strong>. Pour sauvegarder : <strong>Fichier ▸ Enregistrer une copie dans GitHub</strong>.</p>
+        </li>
+        <li>
+          <h3>Me rendre votre travail</h3>
+          <p>Envoyez‑moi l'adresse de votre dépôt, par le moyen indiqué en cours : <code>github.com/votre-identifiant/nom-prenom-s03</code>.</p>
+          <p>Je vois ce qui est dans votre dépôt, avec les ✅ et les ❌ de vos notebooks.</p>
+        </li>
+      </ol>
+      <div class="sp-actions">
+        <a class="btn btn-ghost" href="https://github.com/yelallioui/python-for-ds-s03">Voir le dépôt GitHub ↗</a>
+        <a class="btn btn-ghost" href="../#demarrer">Aide en cas de blocage</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section" aria-label="Autres séances">
+    <div class="wrap">
+      <div class="sp-voisines"><a class="sp-voisine precedente" href="../seance-2-numpy/"><small>← Séance précédente</small><strong>S2 · NumPy : penser en tableaux</strong></a><a class="sp-voisine suivante" href="../seance-4-pandas-croiser/"><small>Séance suivante →</small><strong>S4 · Pandas : regrouper et croiser</strong></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <nav class="pied-seances" aria-label="Les six séances"><p class="pied-titre">Les six séances</p><ul><li><a href="../seance-1-rappels-python/">S1 · Rappels de Python : structures et fichiers</a></li><li><a href="../seance-2-numpy/">S2 · NumPy : penser en tableaux</a></li><li><a href="../seance-3-pandas-nettoyer/">S3 · Pandas : charger et nettoyer</a></li><li><a href="../seance-4-pandas-croiser/">S4 · Pandas : regrouper et croiser</a></li><li><a href="../seance-5-matplotlib-seaborn/">S5 · Voir : Matplotlib et Seaborn</a></li><li><a href="../seance-6-analyser-conclure/">S6 · Analyser, conclure, préparer</a></li></ul></nav>
+    <p>© 2026 <strong>Pr. Youssouf EL ALLIOUI</strong> · USMS Khouribga · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license noopener">Licence CC BY-NC-SA 4.0</a> · Version 1.0 (9 décembre 2026) · <a href="mailto:y.elallioui@usms.ma">y.elallioui@usms.ma</a></p>
+  </div>
+</footer>
+</body>
+</html>

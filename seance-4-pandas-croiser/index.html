@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pandas : groupby, pivot_table, merge et dates · Séance 4</title>
+<meta name="description" content="Pandas en français : groupby, pivot_table, merge et dates pour enrichir un tableau puis le résumer. 24 exercices et un mini-projet sur le Titanic.">
+<meta name="author" content="Youssouf EL ALLIOUI">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#04141D">
+<link rel="canonical" href="https://yelallioui.github.io/python-for-ds/seance-4-pandas-croiser/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Python pour les sciences de données">
+<meta property="og:title" content="Séance 4 : Pandas : regrouper et croiser">
+<meta property="og:description" content="Pandas en français : groupby, pivot_table, merge et dates pour enrichir un tableau puis le résumer. 24 exercices et un mini-projet sur le Titanic.">
+<meta property="og:url" content="https://yelallioui.github.io/python-for-ds/seance-4-pandas-croiser/">
+<meta property="og:image" content="https://yelallioui.github.io/python-for-ds/assets/partage/seance-4.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Séance 4 : Pandas : regrouper et croiser, première diapo de la présentation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/seance-4-pandas-croiser/#cours", "name": "Séance 4 : Pandas : regrouper et croiser", "description": "Pandas en français : groupby, pivot_table, merge et dates pour enrichir un tableau puis le résumer. 24 exercices et un mini-projet sur le Titanic.", "url": "https://yelallioui.github.io/python-for-ds/seance-4-pandas-croiser/", "inLanguage": "fr", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "educationalLevel": "Master", "teaches": "groupby, pivot_table, merge, dates et resample, tableau de synthèse", "timeRequired": "PT3H", "isPartOf": {"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/#cours", "name": "Python pour les sciences de données", "url": "https://yelallioui.github.io/python-for-ds/"}, "provider": {"@type": "Person", "name": "Youssouf EL ALLIOUI", "url": "https://yelallioui.github.io/"}, "version": "1.0", "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://yelallioui.github.io/python-for-ds/"}, {"@type": "ListItem", "position": 2, "name": "Les six séances", "item": "https://yelallioui.github.io/python-for-ds/#acces"}, {"@type": "ListItem", "position": 3, "name": "Séance 4", "item": "https://yelallioui.github.io/python-for-ds/seance-4-pandas-croiser/"}]}]}</script>
+<style>
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+.sauter { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.sauter:focus { top: 8px; }
+.sp-tete { position: relative; overflow: hidden; background:
+    radial-gradient(circle at 82% 18%, var(--hero-glow) 0, transparent 42%),
+    repeating-radial-gradient(circle at 82% 18%, transparent 0 58px, var(--hero-ring) 59px 60px),
+    var(--hero-bg); }
+.sp-tete .band { padding-block: 40px 56px; position: relative; }
+.fil { margin: 0 0 28px; font-size: 0.86rem; color: var(--hero-mute); }
+.fil ol { display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; margin: 0; padding: 0; }
+.fil li + li::before { content: "›"; margin-right: 8px; opacity: 0.7; }
+.fil a { text-underline-offset: 3px; }
+.sp-tete h1 { font-size: clamp(2.1rem, 5.2vw, 3.7rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; max-width: 22ch; }
+.sp-tete .sub { color: var(--hero-mute); font-size: 1.15rem; max-width: 62ch; margin: 20px 0 0; }
+.sp-tete .puces { margin-top: 22px; }
+.sp-tete .cta { margin-top: 26px; }
+.sp-section { padding-block: 64px; }
+.sp-section + .sp-section { border-top: 1px solid var(--line); }
+.sp-section.alt { background: var(--surface-2); }
+.sp-section h2 { margin-bottom: 6px; }
+.sp-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 56px; margin-top: 28px; align-items: start; }
+.sp-grille h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 12px; }
+.sp-notions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.sp-notions li { font-family: var(--font-mono); font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
+.sp-etapes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.sp-etapes li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+.sp-etapes b { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+.sp-etapes span { color: var(--ink-2); font-size: 0.95rem; }
+.sp-etapes strong { color: var(--ink); font-weight: 600; }
+.sp-parties { display: grid; gap: 16px; }
+.sp-carte { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.sp-carte h3 { margin-bottom: 4px; }
+.sp-carte p { margin: 0 0 14px; color: var(--ink-2); font-size: 0.95rem; }
+.sp-carte .btn { min-height: 42px; padding: 8px 18px; font-size: 0.9rem; }
+.sp-produit { margin: 0; padding: 16px 18px; border-radius: 12px; background: var(--accent-soft); font-size: 0.93rem; }
+.sp-produit code { display: block; margin-top: 4px; font-size: 0.9rem; overflow-wrap: anywhere; }
+.sp-vues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 28px 0 8px; padding: 0; list-style: none; }
+.sp-vue { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); transition: transform .15s ease, box-shadow .15s ease; }
+.sp-vue:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -22px var(--ink); }
+.sp-vue img { display: block; width: 100%; height: auto; background: #FFFFFF; }
+.sp-vue span { display: block; padding: 10px 14px; font-size: 0.86rem; color: var(--ink-2); }
+.sp-vue b { color: var(--ink); font-weight: 600; }
+.sp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.sp-plan { margin: 22px 0 0; padding: 0; list-style: none; columns: 2 380px; column-gap: 40px; }
+.sp-plan li { break-inside: avoid; }
+.sp-plan a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 10px; padding: 9px 10px; border-radius: 10px; text-decoration: none; font-size: 0.95rem; line-height: 1.4; }
+.sp-plan a:hover { background: var(--accent-soft); }
+.sp-plan .n { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); padding-top: 2px; }
+.sp-memo { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px 48px; align-items: center; margin-top: 26px; }
+.sp-memo a.img { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #FFFFFF; box-shadow: 0 18px 34px -24px var(--ink); }
+.sp-memo img { display: block; width: 100%; height: auto; }
+.sp-memo p { margin: 0 0 14px; color: var(--ink-2); max-width: 56ch; }
+.sp-etapes3 { margin-top: 28px; }
+.sp-voisines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.sp-voisine { display: block; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-decoration: none; }
+.sp-voisine:hover { background: var(--accent-soft); }
+.sp-voisine small { display: block; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.sp-voisine strong { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -0.01em; }
+.sp-voisine.suivante { text-align: right; grid-column: 2; }
+.sp-voisine.precedente { grid-column: 1; }
+@media (max-width: 860px) {
+  .sp-grille, .sp-memo { grid-template-columns: minmax(0, 1fr); }
+  .sp-vues { grid-template-columns: minmax(0, 1fr); }
+  .sp-section { padding-block: 48px; }
+  .sp-voisines { grid-template-columns: minmax(0, 1fr); }
+  .sp-voisine.suivante, .sp-voisine.precedente { grid-column: auto; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-vue { transition: none; } .sp-vue:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a class="sauter" href="#contenu">Aller au contenu</a>
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="marque" href="../" aria-label="Python pour les sciences de données, page d'accueil">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3" fill="currentColor"/><circle cx="16" cy="16" r="8.5"/><path d="M16 16 L27 7"/><path d="M5.2 22.5a12.5 12.5 0 0 1 0-13" opacity=".5"/></svg>
+      python‑for‑ds
+    </a>
+    <ul>
+      <li><a href="../#chaine">La chaîne</a></li>
+      <li><a href="../#presentations">Présentations</a></li>
+      <li><a href="../#memo">Aide‑mémoire</a></li>
+      <li><a href="../#acces">Accès rapide</a></li>
+      <li><a href="../#demarrer">Démarrer</a></li>
+      <li><a href="../#auteur">Auteur</a></li>
+      <li class="cta-nav"><a href="../#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="dark sp-tete">
+  <div class="wrap band">
+    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../#acces">Les six séances</a></li><li aria-current="page">Séance 4</li></ol></nav>
+    <p class="eyebrow">Séance 4 sur 6 · Python pour les sciences de données</p>
+    <h1>Pandas : regrouper et croiser</h1>
+    <p class="sub">groupby, pivot_table, merge, dates : enrichir le tableau, puis le résumer en quinze lignes prêtes à être tracées.</p>
+    <ul class="puces"><li>Pandas</li><li class="etp">Étape 5 · Transformation</li><li class="etp">Étape 6 · Exploration</li><li>3 h de travail pratique</li></ul>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/yelallioui/python-for-ds-s04/generate">Créer mon dépôt</a>
+      <a class="btn btn-ghost" href="../#diapos-s4">Feuilleter les 40 diapos</a>
+      <a class="btn btn-ghost" href="../#memo-s4">Aide‑mémoire</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="sp-section" aria-labelledby="programme">
+    <div class="wrap">
+      <p class="eyebrow">Programme</p>
+      <h2 id="programme">Ce que vous apprenez</h2>
+      <div class="sp-grille">
+        <div>
+          <h3>Notions travaillées</h3>
+          <ul class="sp-notions"><li>groupby</li><li>pivot_table</li><li>merge</li><li>dates et resample</li><li>tableau de synthèse</li></ul>
+          <h3>Les étapes de la chaîne de la donnée</h3>
+          <ul class="sp-etapes"><li><b>5</b><span><strong>Transformation</strong> · Regrouper, croiser, calculer de nouvelles colonnes.</span></li><li><b>6</b><span><strong>Exploration</strong> · Comparer des groupes, chercher des écarts.</span></li></ul>
+        </div>
+        <div class="sp-parties">
+          <div class="sp-carte">
+            <h3>Partie 1 · Pratiquer</h3>
+            <p>24 exercices, environ 2 h. Dans Colab, sans rien installer.</p>
+            <a class="btn btn-ghost" href="https://colab.research.google.com/github/yelallioui/python-for-ds-s04/blob/main/tp-seance-04.ipynb">Ouvrir dans Colab ↗</a>
+          </div>
+          <div class="sp-carte">
+            <h3>Mini‑projet Titanic</h3>
+            <p>Regrouper, fusionner, dater, 1 h.</p>
+            <a class="btn btn-ghost" href="https://colab.research.google.com/github/yelallioui/python-for-ds-s04/blob/main/mini-projet-04/mini-projet-04.ipynb">Ouvrir dans Colab ↗</a>
+          </div>
+          <p class="sp-produit">Vous produisez <code>s4_titanic_enrichi.csv · s4_synthese.csv</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section alt" aria-labelledby="diapos">
+    <div class="wrap">
+      <p class="eyebrow">Présentation</p>
+      <h2 id="diapos">Les 40 diapos de la séance</h2>
+      <p class="lede">Le numéro de chaque diapo est celui que citent les notebooks (« Diapos 8 à 15 »). Cliquez sur un titre : la diapo s'ouvre dans la visionneuse du site, avec flèches précédent et suivant.</p>
+      <ul class="sp-vues"><li><a class="sp-vue" href="../#diapos-s4-1"><img src="../presentations/diapos/S4/1.webp" width="1600" height="901" loading="lazy" alt="Séance 4, diapo 1 sur 40 : Pandas : regrouper et croiser"><span><b>Titre</b> · diapo 1</span></a></li><li><a class="sp-vue" href="../#diapos-s4-5"><img src="../presentations/diapos/S4/5.webp" width="1600" height="901" loading="lazy" alt="Séance 4, diapo 5 sur 40 : La séance suit cinq étapes, puis le notebook"><span><b>Plan</b> · diapo 5</span></a></li><li><a class="sp-vue" href="../#diapos-s4-16"><img src="../presentations/diapos/S4/16.webp" width="1600" height="901" loading="lazy" alt="Séance 4, diapo 16 sur 40 : pivot_table croise classe et sexe : la femme de 3e classe devance l&#x27;homme de 1re"><span><b>Un exemple</b> · diapo 16</span></a></li></ul>
+      <div class="sp-actions">
+        <a class="btn btn-primary" href="../#diapos-s4">Feuilleter la présentation</a>
+        <a class="btn btn-ghost" href="../presentations/Diapos-S4-Pandas-croiser.pdf" download>Télécharger le PDF (8,3 Mo)</a>
+      </div>
+      <ol class="sp-plan"><li><a href="../#diapos-s4-1"><span class="n">1</span><span>Pandas : regrouper et croiser</span></a></li><li><a href="../#diapos-s4-2"><span class="n">2</span><span>La séance 3 a livré un jeu propre, mais pas encore la réponse à deux variables</span></a></li><li><a href="../#diapos-s4-3"><span class="n">3</span><span>Nous sommes à la séance 4 sur 6 : Pandas, regrouper, croiser et dater</span></a></li><li><a href="../#diapos-s4-4"><span class="n">4</span><span>Pandas regroupe, croise, joint et date des tableaux ; il ne les dessine toujours pas</span></a></li><li><a href="../#diapos-s4-5"><span class="n">5</span><span>La séance suit cinq étapes, puis le notebook</span></a></li><li><a href="../#diapos-s4-6"><span class="n">6</span><span>Une femme de troisième classe ou un homme de première : qui avait le plus de chances ?</span></a></li><li><a href="../#diapos-s4-7"><span class="n">7</span><span>Sept gestes transforment un tableau : en voici le bilan avant de les détailler</span></a></li><li><a href="../#diapos-s4-8"><span class="n">8</span><span>groupby suit trois temps : séparer, appliquer, combiner</span></a></li><li><a href="../#diapos-s4-9"><span class="n">9</span><span>groupby donne la survie par classe : 63 %, 47 % et 24 %</span></a></li><li><a href="../#diapos-s4-10"><span class="n">10</span><span>agg calcule plusieurs statistiques à la fois, avec un nom pour chaque résultat</span></a></li><li><a href="../#diapos-s4-11"><span class="n">11</span><span>Avec deux clés, groupby produit un index à deux niveaux, que unstack met en tableau</span></a></li><li><a href="../#diapos-s4-12"><span class="n">12</span><span>size compte les lignes, count les valeurs présentes : les NaN font la différence</span></a></li><li><a href="../#diapos-s4-13"><span class="n">13</span><span>pd.cut range l&#x27;âge en tranches, puis groupby calcule la survie de chaque tranche</span></a></li><li><a href="../#diapos-s4-14"><span class="n">14</span><span>Lisez l&#x27;effectif à côté du taux : 22 seniors ne pèsent pas autant que 553 adultes</span></a></li><li><a href="../#diapos-s4-15"><span class="n">15</span><span>À vous : quel est le prix moyen du billet selon le port d&#x27;embarquement ?</span></a></li><li><a href="../#diapos-s4-16"><span class="n">16</span><span>pivot_table croise classe et sexe : la femme de 3e classe devance l&#x27;homme de 1re</span></a></li><li><a href="../#diapos-s4-17"><span class="n">17</span><span>margins ajoute les totaux : 342 survivants, dont 233 femmes et 109 hommes</span></a></li><li><a href="../#diapos-s4-18"><span class="n">18</span><span>crosstab compte les passagers par couple de valeurs, et normalize en fait des proportions</span></a></li><li><a href="../#diapos-s4-19"><span class="n">19</span><span>melt passe du format large au format long : une ligne par mesure</span></a></li><li><a href="../#diapos-s4-20"><span class="n">20</span><span>pivot fait le chemin inverse, et refuse deux valeurs pour la même case</span></a></li><li><a href="../#diapos-s4-21"><span class="n">21</span><span>concat empile des tableaux de mêmes colonnes : 400 lignes et 491 lignes font 891</span></a></li><li><a href="../#diapos-s4-22"><span class="n">22</span><span>concat avec axis=1 place les tableaux côte à côte en alignant leur index</span></a></li><li><a href="../#diapos-s4-23"><span class="n">23</span><span>merge joint deux tables sur une clé commune, comme une jointure SQL</span></a></li><li><a href="../#diapos-s4-24"><span class="n">24</span><span>how décide quelles lignes survivent : inner 3, left 4, right 4, outer 5</span></a></li><li><a href="../#diapos-s4-25"><span class="n">25</span><span>Sur le Titanic, un left merge garde les 891 passagers et signale les 19 sans billet</span></a></li><li><a href="../#diapos-s4-26"><span class="n">26</span><span>Deux pièges ne préviennent pas : une clé en double et des clés de types différents</span></a></li><li><a href="../#diapos-s4-27"><span class="n">27</span><span>La méthode join fusionne sur l&#x27;index ; une liste de contrôle précède tout merge</span></a></li><li><a href="../#diapos-s4-28"><span class="n">28</span><span>to_datetime transforme du texte en vraie date, avec un format explicite</span></a></li><li><a href="../#diapos-s4-29"><span class="n">29</span><span>L&#x27;accesseur dt lit chaque morceau d&#x27;une date : année, mois, jour, jour de la semaine</span></a></li><li><a href="../#diapos-s4-30"><span class="n">30</span><span>Une date en index permet de découper par période : un mois, une plage, une année</span></a></li><li><a href="../#diapos-s4-31"><span class="n">31</span><span>resample regroupe par période : 90 ventes quotidiennes deviennent trois totaux mensuels</span></a></li><li><a href="../#diapos-s4-32"><span class="n">32</span><span>shift décale d&#x27;une ligne pour obtenir la veille, diff en déduit la variation</span></a></li><li><a href="../#diapos-s4-33"><span class="n">33</span><span>rolling calcule une moyenne glissante qui lisse le rythme hebdomadaire</span></a></li><li><a href="../#diapos-s4-34"><span class="n">34</span><span>À vous : quel jour de la semaine la librairie vend le plus ?</span></a></li><li><a href="../#diapos-s4-35"><span class="n">35</span><span>map traduit des valeurs, apply appelle une fonction Python ligne à ligne : plus lent</span></a></li><li><a href="../#diapos-s4-36"><span class="n">36</span><span>transform renvoie une valeur par ligne : l&#x27;âge manquant reçoit la médiane de sa classe</span></a></li><li><a href="../#diapos-s4-37"><span class="n">37</span><span>Regrouper et croiser, combiner, dater : trois familles de gestes</span></a></li><li><a href="../#diapos-s4-38"><span class="n">38</span><span>Le notebook vous fait refaire tout cela seul, avec indices et contrôle automatique</span></a></li><li><a href="../#diapos-s4-39"><span class="n">39</span><span>Prochaine séance : montrer les résultats avec Matplotlib et Seaborn</span></a></li><li><a href="../#diapos-s4-40"><span class="n">40</span><span>Comment montrer ces six taux à quelqu&#x27;un qui ne lit pas de tableaux ?</span></a></li></ol>
+    </div>
+  </section>
+
+  <section class="sp-section" aria-labelledby="memo">
+    <div class="wrap">
+      <p class="eyebrow">Aide‑mémoire</p>
+      <h2 id="memo">Une feuille A4 pour la séance</h2>
+      <div class="sp-memo">
+        <a class="img" href="../#memo-s4"><img src="../aide-memoire/img/S4-1-m.jpg" width="760" height="538" loading="lazy" alt="Aide-mémoire de la séance 4, recto : Pandas : regrouper et croiser."></a>
+        <div>
+          <p>Deux pages A4 en paysage : le <strong>recto</strong> pour comprendre, le <strong>verso</strong> pour utiliser. À imprimer en recto‑verso, retournement sur le bord court.</p>
+          <div class="sp-actions">
+            <a class="btn btn-ghost" href="../#memo-s4">Lire en grand</a>
+            <a class="btn btn-ghost" href="../aide-memoire/Guide-S4-Pandas-croiser.pdf" download>Télécharger le PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section alt" aria-labelledby="demarrer">
+    <div class="wrap">
+      <p class="eyebrow">Pour démarrer</p>
+      <h2 id="demarrer">Trois gestes pour cette séance</h2>
+      <ol class="etapes sp-etapes3">
+        <li>
+          <h3>Créer votre dépôt</h3>
+          <p>Cliquez sur <a href="https://github.com/yelallioui/python-for-ds-s04/generate"><strong>Créer mon dépôt</strong></a>, puis <strong>Create a new repository</strong>.</p>
+          <p>Nom : <code>nom-prenom-s04</code>, en minuscules, sans accent. Visibilité : <strong>Public</strong>, pour que Colab le retrouve. Aucune donnée personnelle : pas de CNE, pas de mot de passe.</p>
+        </li>
+        <li>
+          <h3>Ouvrir dans Colab</h3>
+          <p>Dans Colab : <strong>Fichier ▸ Ouvrir le notebook ▸ onglet GitHub</strong>, puis votre dépôt.</p>
+          <p>Exécutez d'abord la cellule <strong>Étape 0</strong>. Pour sauvegarder : <strong>Fichier ▸ Enregistrer une copie dans GitHub</strong>.</p>
+        </li>
+        <li>
+          <h3>Me rendre votre travail</h3>
+          <p>Envoyez‑moi l'adresse de votre dépôt, par le moyen indiqué en cours : <code>github.com/votre-identifiant/nom-prenom-s04</code>.</p>
+          <p>Je vois ce qui est dans votre dépôt, avec les ✅ et les ❌ de vos notebooks.</p>
+        </li>
+      </ol>
+      <div class="sp-actions">
+        <a class="btn btn-ghost" href="https://github.com/yelallioui/python-for-ds-s04">Voir le dépôt GitHub ↗</a>
+        <a class="btn btn-ghost" href="../#demarrer">Aide en cas de blocage</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section" aria-label="Autres séances">
+    <div class="wrap">
+      <div class="sp-voisines"><a class="sp-voisine precedente" href="../seance-3-pandas-nettoyer/"><small>← Séance précédente</small><strong>S3 · Pandas : charger et nettoyer</strong></a><a class="sp-voisine suivante" href="../seance-5-matplotlib-seaborn/"><small>Séance suivante →</small><strong>S5 · Voir : Matplotlib et Seaborn</strong></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <nav class="pied-seances" aria-label="Les six séances"><p class="pied-titre">Les six séances</p><ul><li><a href="../seance-1-rappels-python/">S1 · Rappels de Python : structures et fichiers</a></li><li><a href="../seance-2-numpy/">S2 · NumPy : penser en tableaux</a></li><li><a href="../seance-3-pandas-nettoyer/">S3 · Pandas : charger et nettoyer</a></li><li><a href="../seance-4-pandas-croiser/">S4 · Pandas : regrouper et croiser</a></li><li><a href="../seance-5-matplotlib-seaborn/">S5 · Voir : Matplotlib et Seaborn</a></li><li><a href="../seance-6-analyser-conclure/">S6 · Analyser, conclure, préparer</a></li></ul></nav>
+    <p>© 2026 <strong>Pr. Youssouf EL ALLIOUI</strong> · USMS Khouribga · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license noopener">Licence CC BY-NC-SA 4.0</a> · Version 1.0 (9 décembre 2026) · <a href="mailto:y.elallioui@usms.ma">y.elallioui@usms.ma</a></p>
+  </div>
+</footer>
+</body>
+</html>

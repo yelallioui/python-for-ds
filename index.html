@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Python pour les sciences de données</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<title>Python pour les sciences de données · Cours NumPy, Pandas, Matplotlib</title>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 /* Concept : la traversée. Un instrument de bord (la chaîne de la donnée, celle des diapos) sur fond d'océan profond, un sonar qui balaie les dix étapes,
    puis des sections claires (glace) pour l'accès rapide et le démarrage, et un bandeau sombre pour l'auteur.
@@ -458,6 +460,13 @@ footer.pied strong { color: var(--hero-fg); font-weight: 600; }
   .memo-feuille.pres-diapo { width: min(calc((100vh - var(--nav) - var(--memo-fixe)) * 1.778), calc(100vw - 32px - 330px - 44px), 780px); width: min(calc((100svh - var(--nav) - var(--memo-fixe)) * 1.778), calc(100vw - 32px - 330px - 44px), 780px); cursor: pointer; }
 }
 .faits dd a { color: var(--hero-accent); text-decoration: underline; text-underline-offset: 3px; }
+.lien-page { text-decoration: none; }
+.lien-page:hover { text-decoration: underline; text-underline-offset: 3px; }
+.etq-lien { margin-left: 10px; text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: 0.82rem; color: var(--hero-accent); text-underline-offset: 3px; }
+.pied-seances { flex: 1 1 100%; }
+.pied-seances .pied-titre { margin: 0 0 8px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hero-mute); }
+.pied-seances ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+.pied-seances a { font-size: 0.9rem; color: var(--hero-fg); text-underline-offset: 3px; }
 /* visionneuse des diapos : la diapo en grand, une flèche de chaque côté, un curseur, un numéro à saisir */
 dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
 .dia { --dia-fixe: 262px; }
@@ -614,20 +623,24 @@ dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
   .btn, .bar, .cell, .etape, .rowhead { transition: none; }
 }
 </style>
-<meta name="description" content="Python pour les sciences de données : six séances, un seul fil conducteur, le Titanic. La chaîne de la donnée en six séances, les notebooks à ouvrir dans Colab, les diapos et un aide-mémoire par séance à télécharger. Un cours de Pr. Youssouf EL ALLIOUI, USMS Khouribga.">
+<meta name="description" content="Cours Python pour la data science en français : NumPy, Pandas, Matplotlib, tests. Six séances, notebooks Colab, diapos et aide-mémoire en PDF. Master IA-GI, USMS.">
 <meta name="author" content="Youssouf EL ALLIOUI">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#04141D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304141D'/%3E%3Cg fill='none' stroke='%2346DCEE' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='3' fill='%2346DCEE'/%3E%3Ccircle cx='16' cy='16' r='8.5'/%3E%3Cpath d='M16 16 L27 7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://yelallioui.github.io/python-for-ds/">
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Python pour les sciences de données">
 <meta property="og:title" content="Python pour les sciences de données">
 <meta property="og:description" content="Six séances, un seul fil conducteur : le Titanic. Un cours de Pr. Youssouf EL ALLIOUI, USMS Khouribga.">
 <meta property="og:url" content="https://yelallioui.github.io/python-for-ds/">
 <meta property="og:image" content="https://yelallioui.github.io/python-for-ds/assets/apercu.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://yelallioui.github.io/python-for-ds/#auteur", "name": "Youssouf EL ALLIOUI", "honorificPrefix": "Pr.", "jobTitle": "Professeur-Chercheur en Informatique", "affiliation": {"@type": "CollegeOrUniversity", "name": "Université Sultan Moulay Slimane"}, "url": "https://yelallioui.github.io/", "sameAs": ["https://github.com/yelallioui", "https://orcid.org/0000-0001-7176-7434", "https://scholar.google.com/citations?hl=en&user=OeiqzH0AAAAJ", "https://www.researchgate.net/profile/Youssouf_El_Allioui", "https://www.linkedin.com/in/yelallioui"]}, {"@type": "Course", "name": "Python pour les sciences de données", "inLanguage": "fr", "description": "Python pour les sciences de données : six séances, un seul fil conducteur, le Titanic. La chaîne de la donnée en six séances, les notebooks à ouvrir dans Colab, les diapos et un aide-mémoire par séance à télécharger. Un cours de Pr. Youssouf EL ALLIOUI, USMS Khouribga.", "url": "https://yelallioui.github.io/python-for-ds/", "provider": {"@id": "https://yelallioui.github.io/python-for-ds/#auteur"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "version": "1.0", "dateModified": "2026-12-09", "educationalLevel": "Master", "teaches": "Python, NumPy, Pandas, Matplotlib, Seaborn, SciPy, scikit-learn"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://yelallioui.github.io/python-for-ds/#auteur", "name": "Youssouf EL ALLIOUI", "honorificPrefix": "Pr.", "jobTitle": "Professeur-Chercheur en Informatique", "affiliation": {"@type": "CollegeOrUniversity", "name": "Université Sultan Moulay Slimane"}, "url": "https://yelallioui.github.io/", "sameAs": ["https://github.com/yelallioui", "https://orcid.org/0000-0001-7176-7434", "https://scholar.google.com/citations?hl=en&user=OeiqzH0AAAAJ", "https://www.researchgate.net/profile/Youssouf_El_Allioui", "https://www.linkedin.com/in/yelallioui"]}, {"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/#cours", "name": "Python pour les sciences de données", "inLanguage": "fr", "description": "Cours Python pour la data science en français : NumPy, Pandas, Matplotlib, tests. Six séances, notebooks Colab, diapos et aide-mémoire en PDF. Master IA-GI, USMS.", "url": "https://yelallioui.github.io/python-for-ds/", "provider": {"@id": "https://yelallioui.github.io/python-for-ds/#auteur"}, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "version": "1.0", "dateModified": "2026-12-09", "educationalLevel": "Master", "isAccessibleForFree": true, "teaches": "Python, NumPy, Pandas, Matplotlib, Seaborn, SciPy, scikit-learn", "hasPart": [{"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/seance-1-rappels-python/#cours", "name": "Séance 1 : Rappels de Python : structures et fichiers", "url": "https://yelallioui.github.io/python-for-ds/seance-1-rappels-python/"}, {"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/seance-2-numpy/#cours", "name": "Séance 2 : NumPy : penser en tableaux", "url": "https://yelallioui.github.io/python-for-ds/seance-2-numpy/"}, {"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/seance-3-pandas-nettoyer/#cours", "name": "Séance 3 : Pandas : charger et nettoyer", "url": "https://yelallioui.github.io/python-for-ds/seance-3-pandas-nettoyer/"}, {"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/seance-4-pandas-croiser/#cours", "name": "Séance 4 : Pandas : regrouper et croiser", "url": "https://yelallioui.github.io/python-for-ds/seance-4-pandas-croiser/"}, {"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/seance-5-matplotlib-seaborn/#cours", "name": "Séance 5 : Voir : Matplotlib et Seaborn", "url": "https://yelallioui.github.io/python-for-ds/seance-5-matplotlib-seaborn/"}, {"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/seance-6-analyser-conclure/#cours", "name": "Séance 6 : Analyser, conclure, préparer", "url": "https://yelallioui.github.io/python-for-ds/seance-6-analyser-conclure/"}]}]}</script>
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body>
@@ -904,6 +917,7 @@ dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
 <footer class="pied">
   <div class="wrap">
     <p>Après les six séances : le <strong>projet final</strong>, sur un autre jeu que le Titanic. Le sujet et le calendrier vous seront donnés en cours.</p>
+    <nav class="pied-seances" aria-label="Les six séances"><p class="pied-titre">Les six séances</p><ul><li><a href="seance-1-rappels-python/">S1 · Rappels de Python : structures et fichiers</a></li><li><a href="seance-2-numpy/">S2 · NumPy : penser en tableaux</a></li><li><a href="seance-3-pandas-nettoyer/">S3 · Pandas : charger et nettoyer</a></li><li><a href="seance-4-pandas-croiser/">S4 · Pandas : regrouper et croiser</a></li><li><a href="seance-5-matplotlib-seaborn/">S5 · Voir : Matplotlib et Seaborn</a></li><li><a href="seance-6-analyser-conclure/">S6 · Analyser, conclure, préparer</a></li></ul></nav>
     <p>© 2026 <strong>Pr. Youssouf EL ALLIOUI</strong> · USMS Khouribga · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license noopener">Licence CC BY-NC-SA 4.0</a> · Version 1.0 (9 décembre 2026) · <a href="mailto:y.elallioui@usms.ma">y.elallioui@usms.ma</a></p>
   </div>
 </footer>
@@ -957,45 +971,14 @@ dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
 (function () {
   "use strict";
   var ORG = "yelallioui", DEPOT = "python-for-ds-s0";
-  var ETAPES = ["Problème", "Données", "Compréhension", "Nettoyage", "Transformation", "Exploration", "Visualisation", "Analyse", "Interprétation", "Préparation ML"];
-  var DESC = [
-    "Poser la question : qui a survécu au naufrage, et pourquoi ?",
-    "Obtenir les fichiers et les lire en Python.",
-    "Décrire, inspecter, repérer ce qui manque.",
-    "Corriger, décider quoi faire des trous.",
-    "Regrouper, croiser, calculer de nouvelles colonnes.",
-    "Comparer des groupes, chercher des écarts.",
-    "Dessiner pour voir, puis formuler des constats.",
-    "Tester : l'écart est-il dû au hasard ?",
-    "Conclure honnêtement : taille d'effet, limites.",
-    "Préparer X et y sans fuite de données."
-  ];
-  var SEANCES = [
-    { n: 1, titre: "Rappels de Python : structures et fichiers", outils: "Python · csv · json", etapes: [1, 2], p1: "30 exercices · environ 2 h", mp: "Le dossier des passagers · 45 min", produit: "s1_passagers.json · s1_resume.json",
-      resume: "Les quatre structures, les boucles et les fonctions, les fichiers CSV et JSON, les erreurs : tout pour lire le Titanic avec Python seul. Une révision autonome : ses fichiers ne sont pas repris." },
-    { n: 2, titre: "NumPy : penser en tableaux", outils: "NumPy", etapes: [3, 4, 5], p1: "39 exercices · environ 2 h", mp: "Charger, interroger, écrire · 45 min", produit: "s2_titanic.csv",
-      resume: "Penser en tableaux : masques, axis, broadcasting. Le mini‑projet charge le Titanic, puis montre où NumPy s'arrête : c'est ce qui amène Pandas." },
-    { n: 3, titre: "Pandas : charger et nettoyer", outils: "Pandas", etapes: [2, 3, 4], p1: "26 exercices · environ 2 h", mp: "Auditer, nettoyer en décidant · 45 min", produit: "s3_titanic_propre.csv · s3_journal.csv",
-      resume: "Charger, inspecter, décider quoi faire des valeurs manquantes, typer les colonnes, et tenir un journal de chaque décision." },
-    { n: 4, titre: "Pandas : regrouper et croiser", outils: "Pandas", etapes: [5, 6], p1: "24 exercices · environ 2 h", mp: "Regrouper, fusionner, dater · 1 h", produit: "s4_titanic_enrichi.csv · s4_synthese.csv",
-      resume: "groupby, pivot_table, merge, dates : enrichir le tableau, puis le résumer en quinze lignes prêtes à être tracées." },
-    { n: 5, titre: "Voir : Matplotlib et Seaborn", outils: "Matplotlib · Seaborn", etapes: [6, 7], p1: "24 exercices · environ 2 h", mp: "Quatre figures, quatre constats · 1 h", produit: "s5_constats.csv · 4 figures PNG",
-      resume: "Figure et Axes, habillage, Seaborn : des graphiques qui concluent, puis quatre constats chiffrés que la séance suivante testera." },
-    { n: 6, titre: "Analyser, conclure, préparer", outils: "scipy.stats · scikit-learn", etapes: [8, 9, 10], p1: "25 exercices · environ 2 h", mp: "Tester les constats, préparer sans fuite · 1 h 30", produit: "s6_tests.csv · s6_X/y_train/test.csv",
-      resume: "Tests, taille d'effet, variable de confusion, conclusion honnête ; puis X et y, découpage et préparation du jeu sans fuite de données." }
-  ];
+  var ETAPES = ["Problème", "Données", "Compréhension", "Nettoyage", "Transformation", "Exploration", "Visualisation", "Analyse", "Interprétation", "Préparation ML"];                              // les données viennent de seances.json (injectées par construire_site.py)
+  var DESC = ["Poser la question : qui a survécu au naufrage, et pourquoi ?", "Obtenir les fichiers et les lire en Python.", "Décrire, inspecter, repérer ce qui manque.", "Corriger, décider quoi faire des trous.", "Regrouper, croiser, calculer de nouvelles colonnes.", "Comparer des groupes, chercher des écarts.", "Dessiner pour voir, puis formuler des constats.", "Tester : l'écart est-il dû au hasard ?", "Conclure honnêtement : taille d'effet, limites.", "Préparer X et y sans fuite de données."];                              // les données viennent de seances.json (injectées par construire_site.py)
+  var SEANCES = [{"n": 1, "slug": "seance-1-rappels-python", "titre": "Rappels de Python : structures et fichiers", "outils": "Python · csv · json", "etapes": [1, 2], "p1": "30 exercices · environ 2 h", "mp": "Le dossier des passagers · 45 min", "produit": "s1_passagers.json · s1_resume.json", "resume": "Les quatre structures, les boucles et les fonctions, les fichiers CSV et JSON, les erreurs : tout pour lire le Titanic avec Python seul. Une révision autonome : ses fichiers ne sont pas repris."}, {"n": 2, "slug": "seance-2-numpy", "titre": "NumPy : penser en tableaux", "outils": "NumPy", "etapes": [3, 4, 5], "p1": "39 exercices · environ 2 h", "mp": "Charger, interroger, écrire · 45 min", "produit": "s2_titanic.csv", "resume": "Penser en tableaux : masques, axis, broadcasting. Le mini‑projet charge le Titanic, puis montre où NumPy s'arrête : c'est ce qui amène Pandas."}, {"n": 3, "slug": "seance-3-pandas-nettoyer", "titre": "Pandas : charger et nettoyer", "outils": "Pandas", "etapes": [2, 3, 4], "p1": "26 exercices · environ 2 h", "mp": "Auditer, nettoyer en décidant · 45 min", "produit": "s3_titanic_propre.csv · s3_journal.csv", "resume": "Charger, inspecter, décider quoi faire des valeurs manquantes, typer les colonnes, et tenir un journal de chaque décision."}, {"n": 4, "slug": "seance-4-pandas-croiser", "titre": "Pandas : regrouper et croiser", "outils": "Pandas", "etapes": [5, 6], "p1": "24 exercices · environ 2 h", "mp": "Regrouper, fusionner, dater · 1 h", "produit": "s4_titanic_enrichi.csv · s4_synthese.csv", "resume": "groupby, pivot_table, merge, dates : enrichir le tableau, puis le résumer en quinze lignes prêtes à être tracées."}, {"n": 5, "slug": "seance-5-matplotlib-seaborn", "titre": "Voir : Matplotlib et Seaborn", "outils": "Matplotlib · Seaborn", "etapes": [6, 7], "p1": "24 exercices · environ 2 h", "mp": "Quatre figures, quatre constats · 1 h", "produit": "s5_constats.csv · 4 figures PNG", "resume": "Figure et Axes, habillage, Seaborn : des graphiques qui concluent, puis quatre constats chiffrés que la séance suivante testera."}, {"n": 6, "slug": "seance-6-analyser-conclure", "titre": "Analyser, conclure, préparer", "outils": "scipy.stats · scikit-learn", "etapes": [8, 9, 10], "p1": "25 exercices · environ 2 h", "mp": "Tester les constats, préparer sans fuite · 1 h 30", "produit": "s6_tests.csv · s6_X/y_train/test.csv", "resume": "Tests, taille d'effet, variable de confusion, conclusion honnête ; puis X et y, découpage et préparation du jeu sans fuite de données."}];                              // les données viennent de seances.json (injectées par construire_site.py)
   var MAQUETTE = false;                                   // dans la version publiée : false, et les boutons téléchargent vraiment le PDF
   var PDF_BASE = "aide-memoire/";
   var PRES_BASE = "presentations/";
   var TEINTES = ["#2A5A90", "#36724E", "#9C3624", "#A86012", "#664E90", "#44586A"];
-  var MEMO = [
-    { n: 1, titre: "Rappels de Python : structures et fichiers", pdf: "Guide-S1-Python.pdf" },
-    { n: 2, titre: "NumPy : penser en tableaux", pdf: "Guide-S2-NumPy.pdf" },
-    { n: 3, titre: "Pandas : charger et nettoyer", pdf: "Guide-S3-Pandas-nettoyer.pdf" },
-    { n: 4, titre: "Pandas : regrouper et croiser", pdf: "Guide-S4-Pandas-croiser.pdf" },
-    { n: 5, titre: "Voir : Matplotlib et Seaborn", pdf: "Guide-S5-Voir.pdf" },
-    { n: 6, titre: "Analyser, conclure, préparer", pdf: "Guide-S6-Conclure.pdf" }
-  ];
+  var MEMO = [{"n": 1, "titre": "Rappels de Python : structures et fichiers", "pdf": "Guide-S1-Python.pdf"}, {"n": 2, "titre": "NumPy : penser en tableaux", "pdf": "Guide-S2-NumPy.pdf"}, {"n": 3, "titre": "Pandas : charger et nettoyer", "pdf": "Guide-S3-Pandas-nettoyer.pdf"}, {"n": 4, "titre": "Pandas : regrouper et croiser", "pdf": "Guide-S4-Pandas-croiser.pdf"}, {"n": 5, "titre": "Voir : Matplotlib et Seaborn", "pdf": "Guide-S5-Voir.pdf"}, {"n": 6, "titre": "Analyser, conclure, préparer", "pdf": "Guide-S6-Conclure.pdf"}];                              // les données viennent de seances.json (injectées par construire_site.py)
   var IMG = {"1-1": "aide-memoire/img/S1-1.jpg", "1-2": "aide-memoire/img/S1-2.jpg", "2-1": "aide-memoire/img/S2-1.jpg", "2-2": "aide-memoire/img/S2-2.jpg", "3-1": "aide-memoire/img/S3-1.jpg", "3-2": "aide-memoire/img/S3-2.jpg", "4-1": "aide-memoire/img/S4-1.jpg", "4-2": "aide-memoire/img/S4-2.jpg", "5-1": "aide-memoire/img/S5-1.jpg", "5-2": "aide-memoire/img/S5-2.jpg", "6-1": "aide-memoire/img/S6-1.jpg", "6-2": "aide-memoire/img/S6-2.jpg"};                                    // pages en grand (visionneuse)
   var IMGM = {"1-1": "aide-memoire/img/S1-1-m.jpg", "1-2": "aide-memoire/img/S1-2-m.jpg", "2-1": "aide-memoire/img/S2-1-m.jpg", "2-2": "aide-memoire/img/S2-2-m.jpg", "3-1": "aide-memoire/img/S3-1-m.jpg", "3-2": "aide-memoire/img/S3-2-m.jpg", "4-1": "aide-memoire/img/S4-1-m.jpg", "4-2": "aide-memoire/img/S4-2-m.jpg", "5-1": "aide-memoire/img/S5-1-m.jpg", "5-2": "aide-memoire/img/S5-2-m.jpg", "6-1": "aide-memoire/img/S6-1-m.jpg", "6-2": "aide-memoire/img/S6-2-m.jpg"};                                  // vignettes (cartes et panneau)
   var PRES = [{"n": 1, "pdf": "Diapos-S1-Python.pdf", "pages": 37, "mo": "7,2", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S1/1.webp"}, {"lib": "Plan", "page": 4, "src": "presentations/diapos/S1/4.webp"}, {"lib": "Un exemple", "page": 16, "src": "presentations/diapos/S1/16.webp"}]}, {"n": 2, "pdf": "Diapos-S2-NumPy.pdf", "pages": 40, "mo": "6,7", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S2/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S2/5.webp"}, {"lib": "Un exemple", "page": 20, "src": "presentations/diapos/S2/20.webp"}]}, {"n": 3, "pdf": "Diapos-S3-Pandas-nettoyer.pdf", "pages": 41, "mo": "8,8", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S3/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S3/5.webp"}, {"lib": "Un exemple", "page": 24, "src": "presentations/diapos/S3/24.webp"}]}, {"n": 4, "pdf": "Diapos-S4-Pandas-croiser.pdf", "pages": 40, "mo": "8,3", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S4/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S4/5.webp"}, {"lib": "Un exemple", "page": 16, "src": "presentations/diapos/S4/16.webp"}]}, {"n": 5, "pdf": "Diapos-S5-Voir.pdf", "pages": 40, "mo": "9,1", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S5/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S5/5.webp"}, {"lib": "Un exemple", "page": 20, "src": "presentations/diapos/S5/20.webp"}]}, {"n": 6, "pdf": "Diapos-S6-Conclure.pdf", "pages": 40, "mo": "9,1", "vues": [{"lib": "Titre", "page": 1, "src": "presentations/diapos/S6/1.webp"}, {"lib": "Plan", "page": 5, "src": "presentations/diapos/S6/5.webp"}, {"lib": "Un exemple", "page": 20, "src": "presentations/diapos/S6/20.webp"}]}];                                   // les six présentations en PDF : fichier, nombre de diapos, poids, trois diapos montrées
@@ -1124,7 +1107,7 @@ dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
   function panneauSeance(s) {
     var etapes = s.etapes.map(function (e) { return '<li class="etp">' + ETAPES[e - 1] + "</li>"; }).join("");
     var outils = s.outils.split(" · ").map(function (o) { return "<li>" + o + "</li>"; }).join("");
-    return '<div><p class="etiquette">Séance ' + s.n + "</p><h3>" + s.titre + '</h3><p class="resume">' + s.resume + "</p>" +
+    return '<div><p class="etiquette">Séance ' + s.n + ' <a class="etq-lien" href="' + s.slug + '/">Page de la séance ›</a></p><h3>' + s.titre + '</h3><p class="resume">' + s.resume + "</p>" +
       '<ul class="puces">' + etapes + outils + "</ul>" +
       '<dl class="faits"><div><dt>Partie 1</dt><dd>' + s.p1 + "</dd></div><div><dt>Mini‑projet</dt><dd>" + s.mp + "</dd></div><div><dt>Vous produisez</dt><dd class=\"mono\">" + s.produit + "</dd></div><div><dt>Diapos</dt><dd><a href=\"#diapos-s" + s.n + "\" data-pres=\"" + s.n + "\">" + PRES[s.n - 1].pages + " diapos · feuilleter ›</a></dd></div></dl>" + miniFeuille(s.n) + "</div>" +
       '<div class="actions"><p class="demarrage-titre">Démarrer en trois gestes</p><ol class="gestes">' +
@@ -1208,7 +1191,7 @@ dialog.visionneuse :focus-visible { outline-color: var(--hero-accent); }
 
   /* ---- accès rapide ---- */
   document.getElementById("tbody").innerHTML = SEANCES.map(function (s) {
-    return "<tr><td class=\"s\">S" + s.n + '</td><td><span class="t">' + s.titre + '</span><span class="o">' + s.outils + "</span></td>" +
+    return "<tr><td class=\"s\">S" + s.n + '</td><td><span class="t"><a class="lien-page" href="' + s.slug + '/">' + s.titre + '</a></span><span class="o">' + s.outils + "</span></td>" +
       '<td><a class="lien" href="' + p1(s.n) + '">' + s.p1.split(" · ")[0] + ' ↗</a><span class="o">' + s.p1.split(" · ")[1] + "</span></td>" +
       '<td><a class="lien" href="' + mpl(s.n) + '">' + s.mp.split(" · ")[0] + ' ↗</a><span class="o">' + s.mp.split(" · ")[1] + "</span></td>" +
       '<td class="mono">' + s.produit + "</td>" +

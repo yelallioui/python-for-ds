@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NumPy : tableaux, masques et broadcasting · Séance 2</title>
+<meta name="description" content="NumPy en français : tableaux, masques, axis, broadcasting, lecture de CSV, puis les limites qui amènent Pandas. 39 exercices et un mini-projet sur le Titanic.">
+<meta name="author" content="Youssouf EL ALLIOUI">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#04141D">
+<link rel="canonical" href="https://yelallioui.github.io/python-for-ds/seance-2-numpy/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Python pour les sciences de données">
+<meta property="og:title" content="Séance 2 : NumPy : penser en tableaux">
+<meta property="og:description" content="NumPy en français : tableaux, masques, axis, broadcasting, lecture de CSV, puis les limites qui amènent Pandas. 39 exercices et un mini-projet sur le Titanic.">
+<meta property="og:url" content="https://yelallioui.github.io/python-for-ds/seance-2-numpy/">
+<meta property="og:image" content="https://yelallioui.github.io/python-for-ds/assets/partage/seance-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Séance 2 : NumPy : penser en tableaux, première diapo de la présentation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/seance-2-numpy/#cours", "name": "Séance 2 : NumPy : penser en tableaux", "description": "NumPy en français : tableaux, masques, axis, broadcasting, lecture de CSV, puis les limites qui amènent Pandas. 39 exercices et un mini-projet sur le Titanic.", "url": "https://yelallioui.github.io/python-for-ds/seance-2-numpy/", "inLanguage": "fr", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "educationalLevel": "Master", "teaches": "tableaux NumPy, masques, axis, broadcasting, lecture et écriture de CSV", "timeRequired": "PT2H45M", "isPartOf": {"@type": "Course", "@id": "https://yelallioui.github.io/python-for-ds/#cours", "name": "Python pour les sciences de données", "url": "https://yelallioui.github.io/python-for-ds/"}, "provider": {"@type": "Person", "name": "Youssouf EL ALLIOUI", "url": "https://yelallioui.github.io/"}, "version": "1.0", "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://yelallioui.github.io/python-for-ds/"}, {"@type": "ListItem", "position": 2, "name": "Les six séances", "item": "https://yelallioui.github.io/python-for-ds/#acces"}, {"@type": "ListItem", "position": 3, "name": "Séance 2", "item": "https://yelallioui.github.io/python-for-ds/seance-2-numpy/"}]}]}</script>
+<style>
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+.sauter { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.sauter:focus { top: 8px; }
+.sp-tete { position: relative; overflow: hidden; background:
+    radial-gradient(circle at 82% 18%, var(--hero-glow) 0, transparent 42%),
+    repeating-radial-gradient(circle at 82% 18%, transparent 0 58px, var(--hero-ring) 59px 60px),
+    var(--hero-bg); }
+.sp-tete .band { padding-block: 40px 56px; position: relative; }
+.fil { margin: 0 0 28px; font-size: 0.86rem; color: var(--hero-mute); }
+.fil ol { display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; margin: 0; padding: 0; }
+.fil li + li::before { content: "›"; margin-right: 8px; opacity: 0.7; }
+.fil a { text-underline-offset: 3px; }
+.sp-tete h1 { font-size: clamp(2.1rem, 5.2vw, 3.7rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; max-width: 22ch; }
+.sp-tete .sub { color: var(--hero-mute); font-size: 1.15rem; max-width: 62ch; margin: 20px 0 0; }
+.sp-tete .puces { margin-top: 22px; }
+.sp-tete .cta { margin-top: 26px; }
+.sp-section { padding-block: 64px; }
+.sp-section + .sp-section { border-top: 1px solid var(--line); }
+.sp-section.alt { background: var(--surface-2); }
+.sp-section h2 { margin-bottom: 6px; }
+.sp-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 56px; margin-top: 28px; align-items: start; }
+.sp-grille h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 12px; }
+.sp-notions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.sp-notions li { font-family: var(--font-mono); font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
+.sp-etapes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.sp-etapes li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+.sp-etapes b { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+.sp-etapes span { color: var(--ink-2); font-size: 0.95rem; }
+.sp-etapes strong { color: var(--ink); font-weight: 600; }
+.sp-parties { display: grid; gap: 16px; }
+.sp-carte { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.sp-carte h3 { margin-bottom: 4px; }
+.sp-carte p { margin: 0 0 14px; color: var(--ink-2); font-size: 0.95rem; }
+.sp-carte .btn { min-height: 42px; padding: 8px 18px; font-size: 0.9rem; }
+.sp-produit { margin: 0; padding: 16px 18px; border-radius: 12px; background: var(--accent-soft); font-size: 0.93rem; }
+.sp-produit code { display: block; margin-top: 4px; font-size: 0.9rem; overflow-wrap: anywhere; }
+.sp-vues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 28px 0 8px; padding: 0; list-style: none; }
+.sp-vue { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); transition: transform .15s ease, box-shadow .15s ease; }
+.sp-vue:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -22px var(--ink); }
+.sp-vue img { display: block; width: 100%; height: auto; background: #FFFFFF; }
+.sp-vue span { display: block; padding: 10px 14px; font-size: 0.86rem; color: var(--ink-2); }
+.sp-vue b { color: var(--ink); font-weight: 600; }
+.sp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.sp-plan { margin: 22px 0 0; padding: 0; list-style: none; columns: 2 380px; column-gap: 40px; }
+.sp-plan li { break-inside: avoid; }
+.sp-plan a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 10px; padding: 9px 10px; border-radius: 10px; text-decoration: none; font-size: 0.95rem; line-height: 1.4; }
+.sp-plan a:hover { background: var(--accent-soft); }
+.sp-plan .n { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); padding-top: 2px; }
+.sp-memo { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px 48px; align-items: center; margin-top: 26px; }
+.sp-memo a.img { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #FFFFFF; box-shadow: 0 18px 34px -24px var(--ink); }
+.sp-memo img { display: block; width: 100%; height: auto; }
+.sp-memo p { margin: 0 0 14px; color: var(--ink-2); max-width: 56ch; }
+.sp-etapes3 { margin-top: 28px; }
+.sp-voisines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.sp-voisine { display: block; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-decoration: none; }
+.sp-voisine:hover { background: var(--accent-soft); }
+.sp-voisine small { display: block; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.sp-voisine strong { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -0.01em; }
+.sp-voisine.suivante { text-align: right; grid-column: 2; }
+.sp-voisine.precedente { grid-column: 1; }
+@media (max-width: 860px) {
+  .sp-grille, .sp-memo { grid-template-columns: minmax(0, 1fr); }
+  .sp-vues { grid-template-columns: minmax(0, 1fr); }
+  .sp-section { padding-block: 48px; }
+  .sp-voisines { grid-template-columns: minmax(0, 1fr); }
+  .sp-voisine.suivante, .sp-voisine.precedente { grid-column: auto; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-vue { transition: none; } .sp-vue:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a class="sauter" href="#contenu">Aller au contenu</a>
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="marque" href="../" aria-label="Python pour les sciences de données, page d'accueil">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3" fill="currentColor"/><circle cx="16" cy="16" r="8.5"/><path d="M16 16 L27 7"/><path d="M5.2 22.5a12.5 12.5 0 0 1 0-13" opacity=".5"/></svg>
+      python‑for‑ds
+    </a>
+    <ul>
+      <li><a href="../#chaine">La chaîne</a></li>
+      <li><a href="../#presentations">Présentations</a></li>
+      <li><a href="../#memo">Aide‑mémoire</a></li>
+      <li><a href="../#acces">Accès rapide</a></li>
+      <li><a href="../#demarrer">Démarrer</a></li>
+      <li><a href="../#auteur">Auteur</a></li>
+      <li class="cta-nav"><a href="../#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="dark sp-tete">
+  <div class="wrap band">
+    <nav class="fil" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../#acces">Les six séances</a></li><li aria-current="page">Séance 2</li></ol></nav>
+    <p class="eyebrow">Séance 2 sur 6 · Python pour les sciences de données</p>
+    <h1>NumPy : penser en tableaux</h1>
+    <p class="sub">Penser en tableaux : masques, axis, broadcasting. Le mini‑projet charge le Titanic, puis montre où NumPy s&#x27;arrête : c&#x27;est ce qui amène Pandas.</p>
+    <ul class="puces"><li>NumPy</li><li class="etp">Étape 3 · Compréhension</li><li class="etp">Étape 4 · Nettoyage</li><li class="etp">Étape 5 · Transformation</li><li>2 h 45 de travail pratique</li></ul>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/yelallioui/python-for-ds-s02/generate">Créer mon dépôt</a>
+      <a class="btn btn-ghost" href="../#diapos-s2">Feuilleter les 40 diapos</a>
+      <a class="btn btn-ghost" href="../#memo-s2">Aide‑mémoire</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="sp-section" aria-labelledby="programme">
+    <div class="wrap">
+      <p class="eyebrow">Programme</p>
+      <h2 id="programme">Ce que vous apprenez</h2>
+      <div class="sp-grille">
+        <div>
+          <h3>Notions travaillées</h3>
+          <ul class="sp-notions"><li>tableaux NumPy</li><li>masques</li><li>axis</li><li>broadcasting</li><li>lecture et écriture de CSV</li></ul>
+          <h3>Les étapes de la chaîne de la donnée</h3>
+          <ul class="sp-etapes"><li><b>3</b><span><strong>Compréhension</strong> · Décrire, inspecter, repérer ce qui manque.</span></li><li><b>4</b><span><strong>Nettoyage</strong> · Corriger, décider quoi faire des trous.</span></li><li><b>5</b><span><strong>Transformation</strong> · Regrouper, croiser, calculer de nouvelles colonnes.</span></li></ul>
+        </div>
+        <div class="sp-parties">
+          <div class="sp-carte">
+            <h3>Partie 1 · Pratiquer</h3>
+            <p>39 exercices, environ 2 h. Dans Colab, sans rien installer.</p>
+            <a class="btn btn-ghost" href="https://colab.research.google.com/github/yelallioui/python-for-ds-s02/blob/main/tp-seance-02.ipynb">Ouvrir dans Colab ↗</a>
+          </div>
+          <div class="sp-carte">
+            <h3>Mini‑projet Titanic</h3>
+            <p>Charger, interroger, écrire, 45 min.</p>
+            <a class="btn btn-ghost" href="https://colab.research.google.com/github/yelallioui/python-for-ds-s02/blob/main/mini-projet-02/mini-projet-02.ipynb">Ouvrir dans Colab ↗</a>
+          </div>
+          <p class="sp-produit">Vous produisez <code>s2_titanic.csv</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section alt" aria-labelledby="diapos">
+    <div class="wrap">
+      <p class="eyebrow">Présentation</p>
+      <h2 id="diapos">Les 40 diapos de la séance</h2>
+      <p class="lede">Le numéro de chaque diapo est celui que citent les notebooks (« Diapos 8 à 15 »). Cliquez sur un titre : la diapo s'ouvre dans la visionneuse du site, avec flèches précédent et suivant.</p>
+      <ul class="sp-vues"><li><a class="sp-vue" href="../#diapos-s2-1"><img src="../presentations/diapos/S2/1.webp" width="1600" height="901" loading="lazy" alt="Séance 2, diapo 1 sur 40 : NumPy : penser en tableaux"><span><b>Titre</b> · diapo 1</span></a></li><li><a class="sp-vue" href="../#diapos-s2-5"><img src="../presentations/diapos/S2/5.webp" width="1600" height="901" loading="lazy" alt="Séance 2, diapo 5 sur 40 : La séance suit cinq étapes, puis le notebook"><span><b>Plan</b> · diapo 5</span></a></li><li><a class="sp-vue" href="../#diapos-s2-20"><img src="../presentations/diapos/S2/20.webp" width="1600" height="901" loading="lazy" alt="Séance 2, diapo 20 sur 40 : Une tranche début:fin:pas inclut son début et exclut sa fin"><span><b>Un exemple</b> · diapo 20</span></a></li></ul>
+      <div class="sp-actions">
+        <a class="btn btn-primary" href="../#diapos-s2">Feuilleter la présentation</a>
+        <a class="btn btn-ghost" href="../presentations/Diapos-S2-NumPy.pdf" download>Télécharger le PDF (6,7 Mo)</a>
+      </div>
+      <ol class="sp-plan"><li><a href="../#diapos-s2-1"><span class="n">1</span><span>NumPy : penser en tableaux</span></a></li><li><a href="../#diapos-s2-2"><span class="n">2</span><span>La séance 1 s&#x27;est arrêtée devant une boucle de 891 lignes</span></a></li><li><a href="../#diapos-s2-3"><span class="n">3</span><span>Nous sommes à la séance 2 sur 6 : NumPy, le socle de calcul</span></a></li><li><a href="../#diapos-s2-4"><span class="n">4</span><span>NumPy sait calculer sur des tableaux de nombres, et rien d&#x27;autre</span></a></li><li><a href="../#diapos-s2-5"><span class="n">5</span><span>La séance suit cinq étapes, puis le notebook</span></a></li><li><a href="../#diapos-s2-6"><span class="n">6</span><span>Sur un million de valeurs, de combien un tableau accélère-t-il une addition ?</span></a></li><li><a href="../#diapos-s2-7"><span class="n">7</span><span>Introduction à NumPy : la bibliothèque du calcul numérique, écrite en C et ouverte à tous</span></a></li><li><a href="../#diapos-s2-8"><span class="n">8</span><span>Introduction à NumPy : un array est une grille de valeurs, de une à N dimensions</span></a></li><li><a href="../#diapos-s2-9"><span class="n">9</span><span>Un tableau range ses valeurs côte à côte, comme les œufs d&#x27;une boîte</span></a></li><li><a href="../#diapos-s2-10"><span class="n">10</span><span>Mesuré ici, additionner deux tableaux va plus de cent fois plus vite qu&#x27;une boucle</span></a></li><li><a href="../#diapos-s2-11"><span class="n">11</span><span>Un ndarray est homogène, de taille fixe et de forme rectangulaire</span></a></li><li><a href="../#diapos-s2-12"><span class="n">12</span><span>Bien démarrer avec NumPy : installer, importer sous l&#x27;alias np, vérifier la version</span></a></li><li><a href="../#diapos-s2-13"><span class="n">13</span><span>Neuf constructeurs créent un ndarray : en voici le bilan avant de les détailler</span></a></li><li><a href="../#diapos-s2-14"><span class="n">14</span><span>Un tableau a 0, 1, 2, 3 dimensions ou davantage, et ndim les compte</span></a></li><li><a href="../#diapos-s2-15"><span class="n">15</span><span>shape donne la longueur de chaque axe : (3, 4) veut dire 3 lignes et 4 colonnes</span></a></li><li><a href="../#diapos-s2-16"><span class="n">16</span><span>zeros, arange, linspace et eye créent un tableau sans en saisir les valeurs</span></a></li><li><a href="../#diapos-s2-17"><span class="n">17</span><span>Chaque tableau a un seul dtype, et astype en crée une copie convertie</span></a></li><li><a href="../#diapos-s2-18"><span class="n">18</span><span>Une graine fixée rend un tirage au hasard reproductible : même graine, même suite</span></a></li><li><a href="../#diapos-s2-19"><span class="n">19</span><span>On lit une case par un indice par axe, négatif pour compter depuis la fin</span></a></li><li><a href="../#diapos-s2-20"><span class="n">20</span><span>Une tranche début:fin:pas inclut son début et exclut sa fin</span></a></li><li><a href="../#diapos-s2-21"><span class="n">21</span><span>En 2-D, une tranche par axe, séparées par une virgule : lignes, puis colonnes</span></a></li><li><a href="../#diapos-s2-22"><span class="n">22</span><span>Un masque booléen sélectionne les cases qui vérifient une condition</span></a></li><li><a href="../#diapos-s2-23"><span class="n">23</span><span>axis=0 donne une valeur par colonne, axis=1 une valeur par ligne</span></a></li><li><a href="../#diapos-s2-24"><span class="n">24</span><span>Une tranche est une vue : écrire dedans modifie le tableau d&#x27;origine</span></a></li><li><a href="../#diapos-s2-25"><span class="n">25</span><span>Découpage et reshape partagent les données ; masque et liste d&#x27;indices les copient</span></a></li><li><a href="../#diapos-s2-26"><span class="n">26</span><span>Une opération vectorisée traite toutes les cases à la fois, sans boucle Python</span></a></li><li><a href="../#diapos-s2-27"><span class="n">27</span><span>Les fonctions de NumPy s&#x27;appliquent à chaque élément ou résument tout le tableau</span></a></li><li><a href="../#diapos-s2-28"><span class="n">28</span><span>Deux formes sont compatibles si, de droite à gauche, elles sont égales ou valent 1</span></a></li><li><a href="../#diapos-s2-29"><span class="n">29</span><span>Retirer à chaque matière sa moyenne se fait en une ligne, sans boucle</span></a></li><li><a href="../#diapos-s2-30"><span class="n">30</span><span>reshape range les mêmes valeurs dans une autre forme, sans rien changer à leur ordre</span></a></li><li><a href="../#diapos-s2-31"><span class="n">31</span><span>argsort donne l&#x27;ordre de tri, where les positions qui vérifient une condition</span></a></li><li><a href="../#diapos-s2-32"><span class="n">32</span><span>Un tableau n&#x27;a qu&#x27;un seul type : on charge les sept colonnes numériques du fichier</span></a></li><li><a href="../#diapos-s2-33"><span class="n">33</span><span>Un masque par classe et mean() donnent le tarif moyen en une ligne</span></a></li><li><a href="../#diapos-s2-34"><span class="n">34</span><span>Le tableau s&#x27;arrête devant le texte et les valeurs manquantes du fichier</span></a></li><li><a href="../#diapos-s2-35"><span class="n">35</span><span>Une seule valeur manquante contamine le calcul : nan se propage</span></a></li><li><a href="../#diapos-s2-36"><span class="n">36</span><span>À vous : combien de passagers de troisième classe ont plus de trente ans ?</span></a></li><li><a href="../#diapos-s2-37"><span class="n">37</span><span>Un tableau est homogène, se lit par axe et calcule sans boucle</span></a></li><li><a href="../#diapos-s2-38"><span class="n">38</span><span>Le notebook a deux parties : pratiquer chaque notion, puis mettre le dossier en tableaux</span></a></li><li><a href="../#diapos-s2-39"><span class="n">39</span><span>Prochaine séance : donner des noms aux colonnes avec Pandas</span></a></li><li><a href="../#diapos-s2-40"><span class="n">40</span><span>Comment retrouver la colonne des âges sans compter les indices ?</span></a></li></ol>
+    </div>
+  </section>
+
+  <section class="sp-section" aria-labelledby="memo">
+    <div class="wrap">
+      <p class="eyebrow">Aide‑mémoire</p>
+      <h2 id="memo">Une feuille A4 pour la séance</h2>
+      <div class="sp-memo">
+        <a class="img" href="../#memo-s2"><img src="../aide-memoire/img/S2-1-m.jpg" width="760" height="538" loading="lazy" alt="Aide-mémoire de la séance 2, recto : NumPy : penser en tableaux."></a>
+        <div>
+          <p>Deux pages A4 en paysage : le <strong>recto</strong> pour comprendre, le <strong>verso</strong> pour utiliser. À imprimer en recto‑verso, retournement sur le bord court.</p>
+          <div class="sp-actions">
+            <a class="btn btn-ghost" href="../#memo-s2">Lire en grand</a>
+            <a class="btn btn-ghost" href="../aide-memoire/Guide-S2-NumPy.pdf" download>Télécharger le PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section alt" aria-labelledby="demarrer">
+    <div class="wrap">
+      <p class="eyebrow">Pour démarrer</p>
+      <h2 id="demarrer">Trois gestes pour cette séance</h2>
+      <ol class="etapes sp-etapes3">
+        <li>
+          <h3>Créer votre dépôt</h3>
+          <p>Cliquez sur <a href="https://github.com/yelallioui/python-for-ds-s02/generate"><strong>Créer mon dépôt</strong></a>, puis <strong>Create a new repository</strong>.</p>
+          <p>Nom : <code>nom-prenom-s02</code>, en minuscules, sans accent. Visibilité : <strong>Public</strong>, pour que Colab le retrouve. Aucune donnée personnelle : pas de CNE, pas de mot de passe.</p>
+        </li>
+        <li>
+          <h3>Ouvrir dans Colab</h3>
+          <p>Dans Colab : <strong>Fichier ▸ Ouvrir le notebook ▸ onglet GitHub</strong>, puis votre dépôt.</p>
+          <p>Exécutez d'abord la cellule <strong>Étape 0</strong>. Pour sauvegarder : <strong>Fichier ▸ Enregistrer une copie dans GitHub</strong>.</p>
+        </li>
+        <li>
+          <h3>Me rendre votre travail</h3>
+          <p>Envoyez‑moi l'adresse de votre dépôt, par le moyen indiqué en cours : <code>github.com/votre-identifiant/nom-prenom-s02</code>.</p>
+          <p>Je vois ce qui est dans votre dépôt, avec les ✅ et les ❌ de vos notebooks.</p>
+        </li>
+      </ol>
+      <div class="sp-actions">
+        <a class="btn btn-ghost" href="https://github.com/yelallioui/python-for-ds-s02">Voir le dépôt GitHub ↗</a>
+        <a class="btn btn-ghost" href="../#demarrer">Aide en cas de blocage</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section" aria-label="Autres séances">
+    <div class="wrap">
+      <div class="sp-voisines"><a class="sp-voisine precedente" href="../seance-1-rappels-python/"><small>← Séance précédente</small><strong>S1 · Rappels de Python : structures et fichiers</strong></a><a class="sp-voisine suivante" href="../seance-3-pandas-nettoyer/"><small>Séance suivante →</small><strong>S3 · Pandas : charger et nettoyer</strong></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <nav class="pied-seances" aria-label="Les six séances"><p class="pied-titre">Les six séances</p><ul><li><a href="../seance-1-rappels-python/">S1 · Rappels de Python : structures et fichiers</a></li><li><a href="../seance-2-numpy/">S2 · NumPy : penser en tableaux</a></li><li><a href="../seance-3-pandas-nettoyer/">S3 · Pandas : charger et nettoyer</a></li><li><a href="../seance-4-pandas-croiser/">S4 · Pandas : regrouper et croiser</a></li><li><a href="../seance-5-matplotlib-seaborn/">S5 · Voir : Matplotlib et Seaborn</a></li><li><a href="../seance-6-analyser-conclure/">S6 · Analyser, conclure, préparer</a></li></ul></nav>
+    <p>© 2026 <strong>Pr. Youssouf EL ALLIOUI</strong> · USMS Khouribga · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license noopener">Licence CC BY-NC-SA 4.0</a> · Version 1.0 (9 décembre 2026) · <a href="mailto:y.elallioui@usms.ma">y.elallioui@usms.ma</a></p>
+  </div>
+</footer>
+</body>
+</html>

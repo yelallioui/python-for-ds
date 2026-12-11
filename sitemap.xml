@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://yelallioui.github.io/python-for-ds/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/seance-1-rappels-python/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/seance-2-numpy/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/seance-3-pandas-nettoyer/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/seance-4-pandas-croiser/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/seance-5-matplotlib-seaborn/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/seance-6-analyser-conclure/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/presentations/Diapos-S1-Python.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/presentations/Diapos-S2-NumPy.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/presentations/Diapos-S3-Pandas-nettoyer.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/presentations/Diapos-S4-Pandas-croiser.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/presentations/Diapos-S5-Voir.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/presentations/Diapos-S6-Conclure.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/aide-memoire/Guide-S1-Python.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/aide-memoire/Guide-S2-NumPy.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/aide-memoire/Guide-S3-Pandas-nettoyer.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/aide-memoire/Guide-S4-Pandas-croiser.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/aide-memoire/Guide-S5-Voir.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://yelallioui.github.io/python-for-ds/aide-memoire/Guide-S6-Conclure.pdf</loc><lastmod>2026-12-09</lastmod></url>
+</urlset>

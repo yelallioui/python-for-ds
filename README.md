@@ -11,6 +11,10 @@ Page d'accueil du module (Master IA‑GI · FPK / USMS) : la chaîne de la donn�
 | `index.html` | la page (HTML, CSS et JavaScript, sans outil de construction) |
 | `presentations/Diapos-S1…S6.pdf` | les six présentations du cours en PDF (une quarantaine de diapos chacune) |
 | `presentations/diapos/` | chaque diapo des six PDF en image WebP (1600 px), pour la visionneuse de la page, et `textes.json` (le début du texte de chaque diapo, pour les lecteurs d'écran) |
+| `seance-1-rappels-python/` … `seance-6-analyser-conclure/` | une page HTML statique par séance (programme, notions, plan des diapos avec un lien vers chacune, démarrage) |
+| `sitemap.xml`, `404.html`, `favicon.ico` | plan du site pour les moteurs de recherche, page d'erreur, icône |
+| `assets/site.css`, `assets/fonts/` | la feuille de styles partagée par les pages de séance ; les polices du site (SIL Open Font License 1.1, voir `assets/fonts/LICENSES.txt`) |
+| `assets/partage/` | les six cartes de partage (1200 × 630) des pages de séance |
 | `aide-memoire/Guide-S1…S6.pdf` | les six aide‑mémoire, deux pages A4 paysage chacun |
 | `aide-memoire/img/` | leurs pages en images, pour la visionneuse de la page |
 | `assets/` | portrait, image de partage |
@@ -32,6 +36,7 @@ Les quatre graphiques qui s'affichent quand on touche « Sexe », « Classe », 
 - Vous pouvez **copier, partager et adapter** ce cours pour un usage non commercial, **à condition de me citer** et de publier vos versions modifiées **sous la même licence**.
 - Pour tout **usage commercial** (une formation payante, par exemple), écrivez‑moi : [y.elallioui@usms.ma](mailto:y.elallioui@usms.ma).
 - **Exception : le portrait de l'auteur** (`assets/youssouf-el-allioui.jpg`) n'est pas couvert par cette licence : tous droits réservés.
+- **Exception : les polices** (`assets/fonts/`) sont Bricolage Grotesque et IBM Plex, sous leur propre licence, la SIL Open Font License 1.1 (voir `assets/fonts/LICENSES.txt`).
 
 Pour me citer : « Python pour les sciences de données », Pr. Youssouf EL ALLIOUI, USMS Khouribga, https://yelallioui.github.io/python-for-ds/, CC BY-NC-SA 4.0.
 
