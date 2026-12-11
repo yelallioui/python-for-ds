@@ -1,6 +1,6 @@
 # Python pour les sciences de données
 
-Page d'accueil du module (Master IA‑GI · FPK / USMS) : la chaîne de la donnée en six séances, un accès à chaque dépôt de séance, les aide‑mémoire à télécharger, et le contact de l'auteur, **Pr. Youssouf EL ALLIOUI**.
+Page d'accueil du module (Master IA‑GI · FPK / USMS) : la chaîne de la donnée en six séances, un accès à chaque dépôt de séance, les présentations (diapos en PDF) et les aide‑mémoire à télécharger, et le contact de l'auteur, **Pr. Youssouf EL ALLIOUI**.
 
 **Adresse : https://yelallioui.github.io/python-for-ds/**
 
@@ -9,6 +9,8 @@ Page d'accueil du module (Master IA‑GI · FPK / USMS) : la chaîne de la donn�
 | Chemin | Rôle |
 |---|---|
 | `index.html` | la page (HTML, CSS et JavaScript, sans outil de construction) |
+| `presentations/Diapos-S1…S6.pdf` | les six présentations du cours en PDF (une quarantaine de diapos chacune) |
+| `presentations/img/` | trois diapos de chaque présentation (titre, plan, exemple), pour la page |
 | `aide-memoire/Guide-S1…S6.pdf` | les six aide‑mémoire, deux pages A4 paysage chacun |
 | `aide-memoire/img/` | leurs pages en images, pour la visionneuse de la page |
 | `assets/` | portrait, image de partage |
@@ -25,7 +27,7 @@ Les quatre graphiques qui s'affichent quand on touche « Sexe », « Classe », 
 
 ## 📄 Licence
 
-© 2026 **Pr. Youssouf EL ALLIOUI**, USMS Khouribga. Ce cours (textes, notebooks, aide‑mémoire) est publié sous licence **[Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr)**. Le texte complet est dans le fichier [`LICENSE`](LICENSE).
+© 2026 **Pr. Youssouf EL ALLIOUI**, USMS Khouribga. Ce cours (textes, notebooks, diapos, aide‑mémoire) est publié sous licence **[Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr)**. Le texte complet est dans le fichier [`LICENSE`](LICENSE).
 
 - Vous pouvez **copier, partager et adapter** ce cours pour un usage non commercial, **à condition de me citer** et de publier vos versions modifiées **sous la même licence**.
 - Pour tout **usage commercial** (une formation payante, par exemple), écrivez‑moi : [y.elallioui@usms.ma](mailto:y.elallioui@usms.ma).
