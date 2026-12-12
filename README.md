@@ -15,7 +15,7 @@ Page d'accueil du module (Master IA‑GI · FPK / USMS) : la chaîne de la donn�
 | `sitemap.xml`, `404.html`, `favicon.ico` | plan du site pour les moteurs de recherche, page d'erreur, icône |
 | `google….html` | fichier de vérification de propriété du site pour Google Search Console (à laisser en ligne) |
 | `assets/site.css`, `assets/fonts/` | la feuille de styles partagée par les pages de séance ; les polices du site (SIL Open Font License 1.1, voir `assets/fonts/LICENSES.txt`) |
-| `assets/partage/` | les six cartes de partage (1200 × 630) des pages de séance |
+| `assets/partage/` | les sept cartes de partage (1200 × 627, pour LinkedIn, Facebook, WhatsApp…) : l'accueil et les six séances, dessinées par `cartes_partage.py` |
 | `aide-memoire/Guide-S1…S6.pdf` | les six aide‑mémoire, deux pages A4 paysage chacun |
 | `aide-memoire/img/` | leurs pages en images, pour la visionneuse de la page |
 | `assets/` | portrait, image de partage |
